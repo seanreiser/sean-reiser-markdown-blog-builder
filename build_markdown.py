@@ -24,13 +24,20 @@ retained static-page texts, and writes the generated files under
 --site-dir. Running it twice produces the same output.
 
 Decisions baked in here (all made Dec 9-10, 2026; see MEMORY.md):
-- Home page: 10 posts, pinned post excluded from the count; full text of
-  every post; short-post links are plain links, no link-preview cards;
-  long posts have no Continue reading expander; posts are delineated by
-  an H2 title heading and date, then the full text, then a horizontal
-  rule; header is an H1 wordmark linked to index.md, then Home, Contact,
-  About links separated by pipes; H2 "Recent posts" above the first post;
-  no intro paragraph.
+- Home page: 10 posts in plain newest-first date order; no pinned
+  post in Markdown (decided Dec 10, 2026; the HTML site's pin on
+  Reboot is separate and untouched). A post's pinned/pinned_until
+  fields in posts.json, if present, are currently ignored by this
+  build, so a pinned post can be restored later without re-entering
+  the data.
+- Single post pages carry a visible title/date header at the top of
+  the body, because BonBon shows the front-matter title only in the
+  browser tab, not on the page: long posts get an H1 with the title
+  plus a date line, short posts get an H1 with the date and no
+  separate date line. The header is added at post-page render time
+  only, so the home page (which supplies its own H2 heading and date
+  for each post) and the feed (which carries the post text as the
+  description) never repeat it.
 - BonBon front matter: author, pubDate in RSS date format, urlPrev /
   urlNext as chronological neighbours, title for long posts.
 - The same footer (footer.md) is stamped on every Markdown page at each
@@ -206,6 +213,23 @@ def neighbours(posts):
     return result
 
 
+def post_page_header(post):
+    """The visible title/date header at the top of a single post page.
+
+    BonBon shows the front-matter title only in the browser tab, not
+    on the page, so a reader opening a post directly would see no
+    title or date. Long posts get an H1 with the title plus a date
+    line; short posts have no title, so they get an H1 with the date
+    and no separate date line. This header is added at post-page
+    render time only: the home page supplies its own H2 heading and
+    date for each post, and the feed carries the bare post text, so
+    neither repeats it.
+    """
+    if post["type"] == "long":
+        return "# %s\n\n%s\n\n" % (post["title"], post["date_label"])
+    return "# %s\n\n" % post["date_label"]
+
+
 def render_post_page(post, prev_path, next_path, footer):
     fields = []
     if post["type"] == "long":
@@ -216,16 +240,15 @@ def render_post_page(post, prev_path, next_path, footer):
         fields.append(("urlPrev", prev_path))
     if next_path:
         fields.append(("urlNext", next_path))
-    return front_matter(fields) + "\n" + with_footer(post["body"], footer)
+    body = post_page_header(post) + post["body"]
+    return front_matter(fields) + "\n" + with_footer(body, footer)
 
 
 def render_home(posts, footer):
     """The Markdown home page: header, Recent posts, full text of every
-    post newest first with the pinned post first, footer at the end."""
+    post in plain newest-first date order, footer at the end. No pinned
+    post in Markdown: every post appears once, in date order."""
     ordered = sorted(posts, key=lambda p: p["pubdate_dt"], reverse=True)
-    pinned = [p for p in ordered if p.get("pinned")]
-    rest = [p for p in ordered if not p.get("pinned")]
-    ordered = pinned + rest
 
     parts = []
     parts.append("# [%s](index.md)" % SITE_TITLE)
