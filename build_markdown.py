@@ -82,6 +82,7 @@ _HEADER_LINE_RES = [
     re.compile(r"^Draft — .*$"),
     re.compile(r"^Date: .*$"),
     re.compile(r"^Type: (long|short)$"),
+    re.compile(r"^Tags: .*$"),
     re.compile(r"^Status: .*$"),
 ]
 
@@ -253,7 +254,7 @@ def render_home(posts, footer):
     parts = []
     parts.append("# [%s](index.md)" % SITE_TITLE)
     parts.append("")
-    parts.append("[Home](index.md) | [Contact](contact.md) | [About](about.md)")
+    parts.append("[Home](index.md) | [Contact](contact.md) | [About](about.md) | [Archives](archives.md)")
     parts.append("")
     parts.append("## Recent posts")
     for post in ordered:
