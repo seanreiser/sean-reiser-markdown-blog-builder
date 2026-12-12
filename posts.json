@@ -235,6 +235,32 @@
    ],
    "title": "Two Smart Glasses Compromises That Don't Work",
    "type": "long"
+  },
+  {
+   "date_label": "December 12, 2026",
+   "output": "2026/12/12/ai-hackers-distracted-by-tetris.md",
+   "pubDate": "Sat, 12 Dec 2026 16:50:00 -0500",
+   "source": "long-2026-12-12-ai-hackers-distracted-by-tetris.md",
+   "tags": [
+    "AI",
+    "security"
+   ],
+   "title": "AI Hackers Distracted by Tetris",
+   "type": "long"
+  },
+  {
+   "date_label": "December 12, 2026",
+   "output": "2026/12/12/elite-hackers-unreleased-ai-models.md",
+   "pubDate": "Sat, 12 Dec 2026 18:26:00 -0500",
+   "source": "short-2026-12-12-elite-hackers-unreleased-ai-models.md",
+   "tags": [
+    "AI",
+    "encryption",
+    "security"
+   ],
+   "title": "Short post \u2014 December 12, 2026: Elite hackers and unreleased AI models",
+   "topic": "Elite hackers and unreleased AI models",
+   "type": "short"
   }
  ],
  "site_title": "iSE\u00c1NREISER",
