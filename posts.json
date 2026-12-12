@@ -1,227 +1,242 @@
 {
-  "author": "Seán Reiser",
-  "posts": [
-    {
-      "date_label": "July 1, 2026",
-      "output": "2026/07/01/smart-glasses-and-ai-make-the-world-accessible.md",
-      "pubDate": "Wed, 01 Jul 2026 21:45:00 -0400",
-      "source": "short-2026-07-01-smart-glasses-and-ai-make-the-world-accessible.md",
-      "tags": [
-        "smart glasses",
-        "accessibility",
-        "AI",
-        "blindness"
-      ],
-      "title": "Short post — July 1, 2026: Smart glasses and AI make the world accessible",
-      "topic": "Smart glasses and AI make the world accessible",
-      "type": "short"
-    },
-    {
-      "date_label": "November 30, 2026",
-      "output": "2026/11/30/the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
-      "pubDate": "Mon, 30 Nov 2026 09:50:00 -0500",
-      "source": "long-2026-11-30-the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
-      "tags": [
-        "smart glasses",
-        "accessibility",
-        "blindness",
-        "privacy",
-        "Meta"
-      ],
-      "title": "The Smart Glasses Crackdown and the People It Locks Out",
-      "type": "long"
-    },
-    {
-      "date_label": "December 3, 2026",
-      "output": "2026/12/03/doordash-breach.md",
-      "pubDate": "Thu, 03 Dec 2026 21:45:00 -0500",
-      "source": "short-2026-12-03-doordash-breach.md",
-      "tags": [
-        "AI",
-        "security",
-        "data breach"
-      ],
-      "title": "Short post — December 3, 2026: DoorDash breach",
-      "topic": "DoorDash breach",
-      "type": "short"
-    },
-    {
-      "date_label": "December 5, 2026",
-      "output": "2026/12/05/crypto-weaknesses.md",
-      "pubDate": "Sat, 05 Dec 2026 17:57:00 -0500",
-      "source": "short-2026-12-05-crypto-weaknesses.md",
-      "tags": [
-        "AI",
-        "encryption",
-        "security"
-      ],
-      "title": "Short post — December 5, 2026: Crypto weaknesses",
-      "topic": "Crypto weaknesses",
-      "type": "short"
-    },
-    {
-      "date_label": "December 6, 2026",
-      "output": "2026/12/06/reboot.md",
-      "pinned": true,
-      "pinned_until": "2027-01-15",
-      "pubDate": "Sun, 06 Dec 2026 00:00:00 -0500",
-      "source": "bringing-the-blog-back-first-post.md",
-      "tags": [
-        "blogging",
-        "blindness",
-        "AI",
-        "life"
-      ],
-      "title": "Reboot",
-      "type": "long"
-    },
-    {
-      "date_label": "December 8, 2026",
-      "output": "2026/12/08/cryptanalysis.md",
-      "pubDate": "Tue, 08 Dec 2026 21:41:00 -0500",
-      "source": "short-2026-12-08-cryptanalysis.md",
-      "tags": [
-        "AI",
-        "encryption",
-        "security",
-        "open source"
-      ],
-      "title": "Short post — December 8, 2026: Anthropic blocks cryptanalysis",
-      "topic": "Anthropic blocks cryptanalysis",
-      "type": "short"
-    },
-    {
-      "date_label": "December 9, 2026",
-      "output": "2026/12/09/dwarf-planet.md",
-      "pubDate": "Wed, 09 Dec 2026 11:33:00 -0500",
-      "source": "short-2026-12-09-dwarf-planet.md",
-      "tags": [
-        "AI",
-        "astronomy",
-        "science"
-      ],
-      "title": "Short post — December 9, 2026: Dwarf planet",
-      "topic": "Dwarf planet",
-      "type": "short"
-    },
-    {
-      "date_label": "December 9, 2026",
-      "output": "2026/12/09/ai-limits.md",
-      "pubDate": "Wed, 09 Dec 2026 11:44:00 -0500",
-      "source": "short-2026-12-09-ai-limits.md",
-      "tags": [
-        "AI",
-        "regulation",
-        "open source",
-        "Congress"
-      ],
-      "title": "Short post — December 9, 2026: AI limits",
-      "topic": "AI limits",
-      "type": "short"
-    },
-    {
-      "date_label": "December 9, 2026",
-      "output": "2026/12/09/humanware-on-ai-smart-glasses-and-vision-loss.md",
-      "pubDate": "Wed, 09 Dec 2026 19:15:00 -0500",
-      "source": "short-2026-12-09-humanware-on-ai-smart-glasses-and-vision-loss.md",
-      "tags": [
-        "smart glasses",
-        "accessibility",
-        "blindness",
-        "AI"
-      ],
-      "title": "Short post — December 9, 2026: HumanWare on AI smart glasses and vision loss",
-      "topic": "HumanWare on AI smart glasses and vision loss",
-      "type": "short"
-    },
-    {
-      "date_label": "December 10, 2026",
-      "output": "2026/12/10/unemployment-systems.md",
-      "pubDate": "Wed, 10 Dec 2026 11:15:00 -0500",
-      "source": "short-2026-12-10-unemployment-systems.md",
-      "tags": [
-        "AI",
-        "security",
-        "government"
-      ],
-      "title": "Short post — December 10, 2026: Unemployment systems under attack",
-      "topic": "Unemployment systems under attack",
-      "type": "short"
-    },
-    {
-      "date_label": "December 10, 2026",
-      "output": "2026/12/10/character-ai.md",
-      "pubDate": "Thu, 10 Dec 2026 19:19:00 -0500",
-      "source": "short-2026-12-10-character-ai.md",
-      "tags": [
-        "AI",
-        "security"
-      ],
-      "title": "Short post — December 10, 2026: Character.ai wants to sell your chats",
-      "topic": "Character.ai wants to sell your chats",
-      "type": "short"
-    },
-    {
-      "date_label": "December 10, 2026",
-      "output": "2026/12/10/sans-ai.md",
-      "pubDate": "Thu, 10 Dec 2026 21:30:00 -0500",
-      "source": "short-2026-12-10-sans-ai.md",
-      "tags": [
-        "AI",
-        "accessibility"
-      ],
-      "title": "Short post — December 10, 2026: Sans AI",
-      "topic": "Sans AI",
-      "type": "short"
-    },
-    {
-      "date_label": "December 11, 2026",
-      "output": "2026/12/11/the-problem-with-scanning-private-photos-to-protect-children.md",
-      "pubDate": "Fri, 11 Dec 2026 12:00:00 -0500",
-      "source": "long-2026-12-11-the-problem-with-scanning-private-photos-to-protect-children.md",
-      "tags": [
-        "privacy",
-        "encryption",
-        "surveillance",
-        "Congress",
-        "child safety",
-        "Google",
-        "Section 230"
-      ],
-      "title": "The Problem With Scanning Private Photos to Protect Children",
-      "type": "long"
-    },
-    {
-      "date_label": "December 11, 2026",
-      "output": "2026/12/11/cryptography-researchers-push-back.md",
-      "pubDate": "Fri, 11 Dec 2026 17:12:00 -0500",
-      "source": "short-2026-12-11-cryptography-researchers.md",
-      "tags": [
-        "AI",
-        "encryption",
-        "security",
-        "open source"
-      ],
-      "title": "Short post — December 11, 2026: Cryptography researchers push back",
-      "topic": "Cryptography researchers push back",
-      "type": "short"
-    },
-    {
-      "date_label": "December 12, 2026",
-      "output": "2026/12/12/fight-ai-with-ai.md",
-      "pubDate": "Sat, 12 Dec 2026 00:25:00 -0500",
-      "source": "short-2026-12-12-fight-ai-with-ai.md",
-      "tags": [
-        "AI",
-        "cybersecurity",
-        "security",
-        "encryption"
-      ],
-      "title": "Short post — December 12, 2026: Fight AI with AI",
-      "topic": "Fight AI with AI",
-      "type": "short"
-    }
-  ],
-  "site_title": "iSEÁNREISER",
-  "site_url": "https://seanreiser.github.io"
+ "author": "Se\u00e1n Reiser",
+ "posts": [
+  {
+   "date_label": "July 1, 2026",
+   "output": "2026/07/01/smart-glasses-and-ai-make-the-world-accessible.md",
+   "pubDate": "Wed, 01 Jul 2026 21:45:00 -0400",
+   "source": "short-2026-07-01-smart-glasses-and-ai-make-the-world-accessible.md",
+   "tags": [
+    "smart glasses",
+    "accessibility",
+    "AI",
+    "blindness"
+   ],
+   "title": "Short post \u2014 July 1, 2026: Smart glasses and AI make the world accessible",
+   "topic": "Smart glasses and AI make the world accessible",
+   "type": "short"
+  },
+  {
+   "date_label": "November 30, 2026",
+   "output": "2026/11/30/the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
+   "pubDate": "Mon, 30 Nov 2026 09:50:00 -0500",
+   "source": "long-2026-11-30-the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
+   "tags": [
+    "smart glasses",
+    "accessibility",
+    "blindness",
+    "privacy",
+    "Meta"
+   ],
+   "title": "The Smart Glasses Crackdown and the People It Locks Out",
+   "type": "long"
+  },
+  {
+   "date_label": "December 3, 2026",
+   "output": "2026/12/03/doordash-breach.md",
+   "pubDate": "Thu, 03 Dec 2026 21:45:00 -0500",
+   "source": "short-2026-12-03-doordash-breach.md",
+   "tags": [
+    "AI",
+    "security",
+    "data breach"
+   ],
+   "title": "Short post \u2014 December 3, 2026: DoorDash breach",
+   "topic": "DoorDash breach",
+   "type": "short"
+  },
+  {
+   "date_label": "December 5, 2026",
+   "output": "2026/12/05/crypto-weaknesses.md",
+   "pubDate": "Sat, 05 Dec 2026 17:57:00 -0500",
+   "source": "short-2026-12-05-crypto-weaknesses.md",
+   "tags": [
+    "AI",
+    "encryption",
+    "security"
+   ],
+   "title": "Short post \u2014 December 5, 2026: Crypto weaknesses",
+   "topic": "Crypto weaknesses",
+   "type": "short"
+  },
+  {
+   "date_label": "December 6, 2026",
+   "output": "2026/12/06/reboot.md",
+   "pinned": true,
+   "pinned_until": "2027-01-15",
+   "pubDate": "Sun, 06 Dec 2026 00:00:00 -0500",
+   "source": "bringing-the-blog-back-first-post.md",
+   "tags": [
+    "blogging",
+    "blindness",
+    "AI",
+    "life"
+   ],
+   "title": "Reboot",
+   "type": "long"
+  },
+  {
+   "date_label": "December 8, 2026",
+   "output": "2026/12/08/cryptanalysis.md",
+   "pubDate": "Tue, 08 Dec 2026 21:41:00 -0500",
+   "source": "short-2026-12-08-cryptanalysis.md",
+   "tags": [
+    "AI",
+    "encryption",
+    "security",
+    "open source"
+   ],
+   "title": "Short post \u2014 December 8, 2026: Anthropic blocks cryptanalysis",
+   "topic": "Anthropic blocks cryptanalysis",
+   "type": "short"
+  },
+  {
+   "date_label": "December 9, 2026",
+   "output": "2026/12/09/dwarf-planet.md",
+   "pubDate": "Wed, 09 Dec 2026 11:33:00 -0500",
+   "source": "short-2026-12-09-dwarf-planet.md",
+   "tags": [
+    "AI",
+    "astronomy",
+    "science"
+   ],
+   "title": "Short post \u2014 December 9, 2026: Dwarf planet",
+   "topic": "Dwarf planet",
+   "type": "short"
+  },
+  {
+   "date_label": "December 9, 2026",
+   "output": "2026/12/09/ai-limits.md",
+   "pubDate": "Wed, 09 Dec 2026 11:44:00 -0500",
+   "source": "short-2026-12-09-ai-limits.md",
+   "tags": [
+    "AI",
+    "regulation",
+    "open source",
+    "Congress"
+   ],
+   "title": "Short post \u2014 December 9, 2026: AI limits",
+   "topic": "AI limits",
+   "type": "short"
+  },
+  {
+   "date_label": "December 9, 2026",
+   "output": "2026/12/09/humanware-on-ai-smart-glasses-and-vision-loss.md",
+   "pubDate": "Wed, 09 Dec 2026 19:15:00 -0500",
+   "source": "short-2026-12-09-humanware-on-ai-smart-glasses-and-vision-loss.md",
+   "tags": [
+    "smart glasses",
+    "accessibility",
+    "blindness",
+    "AI"
+   ],
+   "title": "Short post \u2014 December 9, 2026: HumanWare on AI smart glasses and vision loss",
+   "topic": "HumanWare on AI smart glasses and vision loss",
+   "type": "short"
+  },
+  {
+   "date_label": "December 10, 2026",
+   "output": "2026/12/10/unemployment-systems.md",
+   "pubDate": "Wed, 10 Dec 2026 11:15:00 -0500",
+   "source": "short-2026-12-10-unemployment-systems.md",
+   "tags": [
+    "AI",
+    "security",
+    "government"
+   ],
+   "title": "Short post \u2014 December 10, 2026: Unemployment systems under attack",
+   "topic": "Unemployment systems under attack",
+   "type": "short"
+  },
+  {
+   "date_label": "December 10, 2026",
+   "output": "2026/12/10/character-ai.md",
+   "pubDate": "Thu, 10 Dec 2026 19:19:00 -0500",
+   "source": "short-2026-12-10-character-ai.md",
+   "tags": [
+    "AI",
+    "security"
+   ],
+   "title": "Short post \u2014 December 10, 2026: Character.ai wants to sell your chats",
+   "topic": "Character.ai wants to sell your chats",
+   "type": "short"
+  },
+  {
+   "date_label": "December 10, 2026",
+   "output": "2026/12/10/sans-ai.md",
+   "pubDate": "Thu, 10 Dec 2026 21:30:00 -0500",
+   "source": "short-2026-12-10-sans-ai.md",
+   "tags": [
+    "AI",
+    "accessibility"
+   ],
+   "title": "Short post \u2014 December 10, 2026: Sans AI",
+   "topic": "Sans AI",
+   "type": "short"
+  },
+  {
+   "date_label": "December 11, 2026",
+   "output": "2026/12/11/the-problem-with-scanning-private-photos-to-protect-children.md",
+   "pubDate": "Fri, 11 Dec 2026 12:00:00 -0500",
+   "source": "long-2026-12-11-the-problem-with-scanning-private-photos-to-protect-children.md",
+   "tags": [
+    "privacy",
+    "encryption",
+    "surveillance",
+    "Congress",
+    "child safety",
+    "Google",
+    "Section 230"
+   ],
+   "title": "The Problem With Scanning Private Photos to Protect Children",
+   "type": "long"
+  },
+  {
+   "date_label": "December 11, 2026",
+   "output": "2026/12/11/cryptography-researchers-push-back.md",
+   "pubDate": "Fri, 11 Dec 2026 17:12:00 -0500",
+   "source": "short-2026-12-11-cryptography-researchers.md",
+   "tags": [
+    "AI",
+    "encryption",
+    "security",
+    "open source"
+   ],
+   "title": "Short post \u2014 December 11, 2026: Cryptography researchers push back",
+   "topic": "Cryptography researchers push back",
+   "type": "short"
+  },
+  {
+   "date_label": "December 12, 2026",
+   "output": "2026/12/12/fight-ai-with-ai.md",
+   "pubDate": "Sat, 12 Dec 2026 00:25:00 -0500",
+   "source": "short-2026-12-12-fight-ai-with-ai.md",
+   "tags": [
+    "AI",
+    "cybersecurity",
+    "security",
+    "encryption"
+   ],
+   "title": "Short post \u2014 December 12, 2026: Fight AI with AI",
+   "topic": "Fight AI with AI",
+   "type": "short"
+  },
+  {
+   "date_label": "December 12, 2026",
+   "output": "2026/12/12/two-smart-glasses-compromises-that-dont-work.md",
+   "pubDate": "Sat, 12 Dec 2026 12:17:00 -0500",
+   "source": "long-2026-12-12-two-smart-glasses-compromises-that-dont-work.md",
+   "tags": [
+    "smart glasses",
+    "accessibility",
+    "blindness",
+    "privacy",
+    "Meta"
+   ],
+   "title": "Two Smart Glasses Compromises That Don't Work",
+   "type": "long"
+  }
+ ],
+ "site_title": "iSE\u00c1NREISER",
+ "site_url": "https://seanreiser.github.io"
 }
