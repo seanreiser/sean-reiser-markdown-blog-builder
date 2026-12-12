@@ -90,6 +90,9 @@ SITE_TITLE = "iSEÁNREISER"
 DEFAULT_SITE_URL = "https://seanreiser.github.io"
 AUTHOR = "Seán Reiser"
 TAGLINE = "~ is where the <3 is"
+# BonBon front-matter image: the picture that stands for the page
+# (share card). The i by itself, current branding.
+SITE_IMAGE_PATH = "/icon-i.png"
 HOME_POST_LIMIT = 10
 
 # Static pages: Jekyll source filename -> BonBon title. The output
@@ -338,6 +341,13 @@ def load_posts(source_dir):
         else:
             moment = parse_post_date(
                 "%s-%s-%s" % match.groups()[:3], path.name)
+        # Scheduled posts: a future-dated post stays unpublished on
+        # the Markdown side too, matching Jekyll's HTML behavior.
+        # The scheduled rebuild publishes it once its moment arrives.
+        if moment > datetime.now(timezone.utc):
+            print("scheduled: holding %s until %s"
+                  % (path.name, moment.isoformat()), file=sys.stderr)
+            continue
         post_type = str(fields.get("type", "")).strip().lower()
         if post_type not in ("short", "long"):
             post_type = "short" if fields.get("topic") else "long"
@@ -392,12 +402,13 @@ def post_page_header(post):
     return "# %s\n\n" % post["date_label"]
 
 
-def render_post_page(post, prev_path, next_path, footer):
+def render_post_page(post, prev_path, next_path, footer, site_url):
     fields = []
     if post["type"] == "long":
         fields.append(("title", post["title"]))
     fields.append(("author", AUTHOR))
     fields.append(("pubDate", post["pubDate"]))
+    fields.append(("image", site_url + SITE_IMAGE_PATH))
     if prev_path:
         fields.append(("urlPrev", prev_path))
     if next_path:
@@ -437,12 +448,13 @@ def render_home(posts, footer):
     return "\n".join(parts) + "\n"
 
 
-def render_static(title, body, footer):
-    fields = [("title", title), ("author", AUTHOR)]
+def render_static(title, body, footer, site_url):
+    fields = [("title", title), ("author", AUTHOR),
+              ("image", site_url + SITE_IMAGE_PATH)]
     return render_front_matter(fields) + "\n" + with_footer(body, footer)
 
 
-def render_archives(posts, footer):
+def render_archives(posts, footer, site_url):
     """archives.md index plus one archives/YYYY-MM.md page per month."""
     months = {}
     for post in posts:
@@ -450,7 +462,8 @@ def render_archives(posts, footer):
         months.setdefault(key, []).append(post)
     month_keys = sorted(months, reverse=True)
 
-    index_parts = ["---", "title: Archives", "author: %s" % AUTHOR, "---", "",
+    index_parts = ["---", "title: Archives", "author: %s" % AUTHOR,
+                   "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
                    "# Archives", ""]
     for year, month in month_keys:
         month_posts = months[(year, month)]
@@ -470,7 +483,8 @@ def render_archives(posts, footer):
                              key=lambda p: (p["moment"], p["slug"]),
                              reverse=True)
         label = datetime(year, month, 1).strftime("%B %Y")
-        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR, "---", "",
+        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
+                 "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
                  "# %s" % label, ""]
         for post in month_posts:
             display = post["topic"] if post["type"] == "short" \
@@ -529,7 +543,7 @@ def config_topic_pages(source_dir):
     return []
 
 
-def render_topics(posts, topic_tags, footer):
+def render_topics(posts, topic_tags, footer, site_url):
     """topics/<slug>.md per enabled tag: the Markdown twin of the
     generated topic page. Generated from the tag, newest first,
     same listing style as the archives month pages."""
@@ -539,7 +553,8 @@ def render_topics(posts, topic_tags, footer):
             (post for post in posts if tag in (post["tags"] or [])),
             key=lambda p: (p["moment"], p["slug"]), reverse=True)
         label = topic_label(tag)
-        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR, "---", "",
+        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
+                 "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
                  "# %s" % label, ""]
         for post in tagged:
             display = post["topic"] if post["type"] == "short" \
@@ -677,7 +692,7 @@ def build(source_dir, site_dir, site_url):
         prev_path, next_path = near[post["output"]]
         written.append(write(
             site_dir, post["output"],
-            render_post_page(post, prev_path, next_path, footer)))
+            render_post_page(post, prev_path, next_path, footer, site_url)))
 
     written.append(write(site_dir, "index.md", render_home(posts, footer)))
 
@@ -691,15 +706,15 @@ def build(source_dir, site_dir, site_url):
             source.read_text(encoding="utf-8"), filename)
         body = rewrite_internal_links(body.strip()) + "\n"
         written.append(write(site_dir, output_name,
-                             render_static(title, body, footer)))
+                             render_static(title, body, footer, site_url)))
 
-    index_text, month_pages = render_archives(posts, footer)
+    index_text, month_pages = render_archives(posts, footer, site_url)
     written.append(write(site_dir, "archives.md", index_text))
     for rel_path, text in sorted(month_pages.items()):
         written.append(write(site_dir, rel_path, text))
 
     topic_pages = render_topics(posts, config_topic_pages(source_dir),
-                                footer)
+                                footer, site_url)
     for rel_path, text in sorted(topic_pages.items()):
         written.append(write(site_dir, rel_path, text))
 
