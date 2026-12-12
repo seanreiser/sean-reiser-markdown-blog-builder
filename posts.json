@@ -6,6 +6,11 @@
       "output": "2026/12/03/doordash-breach.md",
       "pubDate": "Thu, 03 Dec 2026 21:45:00 -0500",
       "source": "short-2026-12-03-doordash-breach.md",
+      "tags": [
+        "AI",
+        "security",
+        "data breach"
+      ],
       "title": "Short post — December 3, 2026: DoorDash breach",
       "topic": "DoorDash breach",
       "type": "short"
@@ -15,6 +20,11 @@
       "output": "2026/12/05/crypto-weaknesses.md",
       "pubDate": "Sat, 05 Dec 2026 17:57:00 -0500",
       "source": "short-2026-12-05-crypto-weaknesses.md",
+      "tags": [
+        "AI",
+        "encryption",
+        "security"
+      ],
       "title": "Short post — December 5, 2026: Crypto weaknesses",
       "topic": "Crypto weaknesses",
       "type": "short"
@@ -23,9 +33,15 @@
       "date_label": "December 6, 2026",
       "output": "2026/12/06/reboot.md",
       "pinned": true,
-      "pinned_until": "2026-12-13",
+      "pinned_until": "2027-01-15",
       "pubDate": "Sun, 06 Dec 2026 00:00:00 -0500",
       "source": "bringing-the-blog-back-first-post.md",
+      "tags": [
+        "blogging",
+        "blindness",
+        "AI",
+        "life"
+      ],
       "title": "Reboot",
       "type": "long"
     },
@@ -34,6 +50,12 @@
       "output": "2026/12/08/cryptanalysis.md",
       "pubDate": "Tue, 08 Dec 2026 21:41:00 -0500",
       "source": "short-2026-12-08-cryptanalysis.md",
+      "tags": [
+        "AI",
+        "encryption",
+        "security",
+        "open source"
+      ],
       "title": "Short post — December 8, 2026: Anthropic blocks cryptanalysis",
       "topic": "Anthropic blocks cryptanalysis",
       "type": "short"
@@ -43,6 +65,11 @@
       "output": "2026/12/09/dwarf-planet.md",
       "pubDate": "Wed, 09 Dec 2026 11:33:00 -0500",
       "source": "short-2026-12-09-dwarf-planet.md",
+      "tags": [
+        "AI",
+        "astronomy",
+        "science"
+      ],
       "title": "Short post — December 9, 2026: Dwarf planet",
       "topic": "Dwarf planet",
       "type": "short"
@@ -52,6 +79,12 @@
       "output": "2026/12/09/ai-limits.md",
       "pubDate": "Wed, 09 Dec 2026 11:44:00 -0500",
       "source": "short-2026-12-09-ai-limits.md",
+      "tags": [
+        "AI",
+        "regulation",
+        "open source",
+        "Congress"
+      ],
       "title": "Short post — December 9, 2026: AI limits",
       "topic": "AI limits",
       "type": "short"
@@ -61,6 +94,11 @@
       "output": "2026/12/10/unemployment-systems.md",
       "pubDate": "Wed, 10 Dec 2026 11:15:00 -0500",
       "source": "short-2026-12-10-unemployment-systems.md",
+      "tags": [
+        "AI",
+        "security",
+        "government"
+      ],
       "title": "Short post — December 10, 2026: Unemployment systems under attack",
       "topic": "Unemployment systems under attack",
       "type": "short"
@@ -89,6 +127,38 @@
       ],
       "title": "Short post — December 10, 2026: Sans AI",
       "topic": "Sans AI",
+      "type": "short"
+    },
+    {
+      "date_label": "December 11, 2026",
+      "output": "2026/12/11/the-problem-with-scanning-private-photos-to-protect-children.md",
+      "pubDate": "Fri, 11 Dec 2026 12:00:00 -0500",
+      "source": "long-2026-12-11-the-problem-with-scanning-private-photos-to-protect-children.md",
+      "tags": [
+        "privacy",
+        "encryption",
+        "surveillance",
+        "Congress",
+        "child safety",
+        "Google",
+        "Section 230"
+      ],
+      "title": "The Problem With Scanning Private Photos to Protect Children",
+      "type": "long"
+    },
+    {
+      "date_label": "December 11, 2026",
+      "output": "2026/12/11/cryptography-researchers-push-back.md",
+      "pubDate": "Fri, 11 Dec 2026 17:12:00 -0500",
+      "source": "short-2026-12-11-cryptography-researchers.md",
+      "tags": [
+        "AI",
+        "encryption",
+        "security",
+        "open source"
+      ],
+      "title": "Short post — December 11, 2026: Cryptography researchers push back",
+      "topic": "Cryptography researchers push back",
       "type": "short"
     }
   ],

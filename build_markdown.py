@@ -1,164 +1,280 @@
 #!/usr/bin/env python3
 """Build the Markdown (BonBon) version of the iSEÁNREISER blog.
 
-This script generates ONLY Markdown files: the Markdown post pages, the
-Markdown home page, the Markdown static pages (About, Contact, AI
-disclosure), the Markdown archive pages, the table of contents OPML, and
-the Markdown RSS feed. It never generates or touches any HTML.
+Input is the Jekyll source tree; output goes into the built site
+directory (``_site``) alongside the HTML twins, so swapping .html for
+.md in an address pulls up the Markdown version. This script generates
+ONLY Markdown-side files (post pages, home, static pages, archives,
+table-of-contents OPML, Markdown RSS feed); it never generates or
+touches HTML, and it never writes into the Jekyll source tree itself
+(only into --site-dir, which is normally <source>/_site).
 
-Layout
+Usage (run after the Jekyll build, e.g. from the site repo root):
+
+    python3 _tools/build_markdown.py \
+        --source-dir <jekyll source> \
+        --site-dir <output _site> \
+        --site-url https://seanreiser.github.io
+
+Defaults: --source-dir is the parent of this script's _tools folder;
+--site-dir is <source-dir>/_site; --site-url comes from the ``url:``
+line of <source-dir>/_config.yml if present, else
+https://seanreiser.github.io. Python 3 standard library only.
+
+Inputs
 ------
-This repository (sean-reiser-markdown-blog-builder) holds the builder and
-the post sources. The generated files go into the blog repository
-(seanreiser.github.io), alongside their HTML twins, in the same directory
-tree: each Markdown file sits next to its HTML twin, so swapping .html
-for .md in the address pulls up the Markdown version.
+- <source-dir>/_posts/YYYY-MM-DD-<slug>.md with YAML front matter:
+  layout, title (long posts: just the title, e.g. "Reboot"; short
+  posts: "Short post — December 10, 2026: Sans AI"), topic (short
+  posts only, label without date), date (2026-12-10 21:30:00 -0500),
+  type (short|long), tags (inline [a, b] list), and optionally
+  pinned / pinned_until (Reboot only; parsed but not used here — see
+  below). The body is plain Markdown.
+- <source-dir>/about.md, contact.md, ai-disclosure.md: Jekyll static
+  pages. Their front matter is stripped and their bodies are reused
+  for the BonBon versions; the Jekyll source files are never copied
+  as-is. A missing static source is skipped with a warning on stderr.
+- _tools/footer.md (looked for in <source-dir>/_tools/ first, then
+  next to this script): stamped on every Markdown page.
 
-Run it from this repository's root:
+Outputs (all under --site-dir)
+------------------------------
+- YYYY/MM/DD/<slug>.md per post, with BonBon front matter: title
+  (long posts only), author, pubDate in RFC 822 format keeping the
+  offset given in the post date, urlPrev/urlNext root-relative paths
+  to the chronological neighbours (omitted at the ends). The body
+  opens with a visible header (long: "# Title" plus a date label;
+  short: "# <date label>"), because BonBon shows the front-matter
+  title only in the browser tab. Internal links are rewritten to the
+  Markdown pages (.html -> .md root-relative, /feed.xml ->
+  /index-md.xml), then a horizontal rule and the footer.
+- index.md home page: wordmark heading, menu (Home | About Seán |
+  Contact Information | Archives), "## Recent posts", then the full
+  text of the 10 newest posts in plain newest-first order. The
+  pinned post is NOT special in Markdown (decided Dec 10, 2026), so
+  Reboot appears only if it is among the newest 10; pinned /
+  pinned_until are ignored by this build.
+- about.md / contact.md / ai-disclosure.md BonBon versions, titled
+  "About Seán" / "Contact Information" / "AI disclosure".
+- archives.md index plus archives/YYYY-MM.md month pages listing
+  posts newest first (topic label for short posts, title for long).
+- .well-known/toc.opml: calendar tree year > month > day; each day
+  links (absolute URL) to that day's newest post .md.
+- index-md.xml: Markdown RSS feed; channel link <site-url>/index.md,
+  items link to the .md pages, long-post descriptions are CDATA HTML
+  paragraphs, short-post descriptions are the full text.
+- feed.xml is NOT generated here; the Jekyll template handles it.
 
-    python3 build_markdown.py --site-dir <path to the blog repo checkout>
+Footer: the leading HTML comment is stripped, relative links are made
+root-relative, and the placeholder https://seanreiser.com/index-md.xml
+subscription link is rewritten to <site-url>/index-md.xml, so moving
+to the seanreiser.com domain is a one-line _config.yml change.
 
-It reads posts.json (the article list: source file, output path, pubDate,
-type, title), posts/*.md (the post sources), footer.md, and the three
-retained static-page texts, and writes the generated files under
---site-dir. Running it twice produces the same output.
-
-Decisions baked in here (all made Dec 9-10, 2026; see MEMORY.md):
-- Home page: 10 posts in plain newest-first date order; no pinned
-  post in Markdown (decided Dec 10, 2026; the HTML site's pin on
-  Reboot is separate and untouched). A post's pinned/pinned_until
-  fields in posts.json, if present, are currently ignored by this
-  build, so a pinned post can be restored later without re-entering
-  the data.
-- Single post pages carry a visible title/date header at the top of
-  the body, because BonBon shows the front-matter title only in the
-  browser tab, not on the page: long posts get an H1 with the title
-  plus a date line, short posts get an H1 with the date and no
-  separate date line. The header is added at post-page render time
-  only, so the home page (which supplies its own H2 heading and date
-  for each post) and the feed (which carries the post text as the
-  description) never repeat it.
-- BonBon front matter: author, pubDate in RSS date format, urlPrev /
-  urlNext as chronological neighbours, title for long posts.
-- The same footer (footer.md) is stamped on every Markdown page at each
-  rebuild; editing footer.md updates the footer everywhere.
-- Separate Markdown RSS feed: index-md.xml, same posts as feed.xml but
-  linking to the .md pages.
-- Archive pages: one archive index plus one page per month, listing posts
-  as title plus date, newest first. They go live together with the
-  Markdown version.
-- Table of contents: .well-known/toc.opml, a calendar tree of years
-  holding months holding days, each day a date label plus a link to that
-  day's Markdown file.
-- Internal links are rewritten to the Markdown pages at build time.
+Running it twice produces the same output (the feed's lastBuildDate
+is the newest post's pubDate, not the build time).
 """
 
 import argparse
-import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 SITE_TITLE = "iSEÁNREISER"
-SITE_URL = "https://seanreiser.github.io"
+DEFAULT_SITE_URL = "https://seanreiser.github.io"
 AUTHOR = "Seán Reiser"
 TAGLINE = "~ is where the <3 is"
+HOME_POST_LIMIT = 10
 
-# A link target counts as internal when it is a bare filename or a
-# root-relative path inside the site (no scheme, no mailto:).
-_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
-
-# Lines at the top of a post source file that are drafting metadata, not
-# post content: the title line, the byline, the date/type/status lines,
-# and a "# Title" heading. Everything up to the first blank line after
-# those is the header block; the post body follows it.
-_HEADER_LINE_RES = [
-    re.compile(r"^#\s+.*$"),                    # "# Reboot"
-    re.compile(r"^Short post — .*$"),            # short-post title line
-    re.compile(r"^Lorem Ipsum Dolor Sit Amet$"),  # long test-post title
-    re.compile(r"^By .*$"),
-    re.compile(r"^Draft — .*$"),
-    re.compile(r"^Date: .*$"),
-    re.compile(r"^Type: (long|short)$"),
-    re.compile(r"^Tags: .*$"),
-    re.compile(r"^Status: .*$"),
+# Static pages: Jekyll source filename -> BonBon title. The output
+# filename is the same as the source filename, in --site-dir.
+STATIC_PAGES = [
+    ("about.md", "About Seán", "about.md"),
+    ("contact.md", "Contact Information", "contact.md"),
+    ("ai-disclosure.md", "AI disclosure", "ai-disclosure.md"),
+    ("404.html", "Page not found", "404.md"),
 ]
 
+_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")
+_POST_FILENAME_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-(.+)\.md$")
+_DATE_RE = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})"
+    r"(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?"
+    r"\s*([+-]\d{2}:?\d{2}|Z)?$")
 
-def parse_rfc2822(value):
-    """Parse an RFC 2822 date into an aware datetime."""
-    return datetime.strptime(value, "%a, %d %b %Y %H:%M:%S %z")
+
+# ---------------------------------------------------------------- dates
+
+def parse_post_date(value, source_name):
+    """Parse a Jekyll front-matter date into an aware datetime.
+
+    Accepts "2026-12-10 21:30:00 -0500" and looser variants (date
+    only, no seconds, T separator, Z or +HH:MM offset). A missing
+    offset is assumed to be -0500 (the blog's Eastern offset as
+    written in the existing posts).
+    """
+    match = _DATE_RE.match(str(value).strip())
+    if not match:
+        raise ValueError("%s: cannot parse date %r" % (source_name, value))
+    year, month, day, hour, minute, second, offset = match.groups()
+    if offset in (None, ""):
+        tz = timezone(timedelta(hours=-5))
+    elif offset == "Z":
+        tz = timezone.utc
+    else:
+        digits = offset.replace(":", "")
+        sign = 1 if digits[0] == "+" else -1
+        tz = timezone(sign * timedelta(hours=int(digits[1:3]),
+                                        minutes=int(digits[3:5])))
+    return datetime(int(year), int(month), int(day),
+                    int(hour or 0), int(minute or 0), int(second or 0),
+                    tzinfo=tz)
 
 
 def format_rfc2822(moment):
-    """Format an aware datetime as an RFC 2822 date."""
+    """Format an aware datetime as an RFC 822 date, keeping its offset."""
     return moment.strftime("%a, %d %b %Y %H:%M:%S %z")
 
 
-def strip_front_matter(text):
-    """Remove a leading YAML front-matter block (--- ... ---), if any."""
-    if text.startswith("---\n"):
-        end = text.find("\n---\n", 4)
-        if end != -1:
-            return text[end + 5:]
-    return text
+def date_label(moment):
+    """'December 10, 2026' — no leading zero on the day."""
+    return "%s %d, %d" % (moment.strftime("%B"), moment.day, moment.year)
 
 
-def parse_post_body(source_text):
-    """Return the post body from a source file: header lines dropped.
+# --------------------------------------------------------- front matter
 
-    The source files carry a small header block (title line, byline,
-    date/type/status lines) above the body. Those lines are drafting
-    metadata, not post content, so they are dropped here; the title and
-    date live in posts.json and in the front matter instead.
-    """
-    text = strip_front_matter(source_text)
-    lines = text.split("\n")
-    i = 0
-    # Skip the header block: blank lines and lines matching the known
-    # header patterns (title line, byline, date/type/status lines, and
-    # a "# Title" heading). The first line that is neither ends the
-    # header block and starts the body.
-    while i < len(lines):
-        line = lines[i]
-        if line.strip() == "":
-            i += 1
-        elif any(p.match(line) for p in _HEADER_LINE_RES):
-            i += 1
+def _unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        inner = value[1:-1]
+        if value[0] == '"':
+            inner = inner.replace('\\"', '"').replace("\\\\", "\\")
         else:
-            break
-    return "\n".join(lines[i:]).strip() + "\n"
+            inner = inner.replace("''", "'")
+        return inner
+    return value
 
+
+def _parse_value(raw):
+    raw = raw.strip()
+    if raw.startswith("[") and raw.endswith("]"):
+        inner = raw[1:-1].strip()
+        if not inner:
+            return []
+        # Split on commas that are not inside quotes.
+        items, current, quote = [], [], None
+        for char in inner:
+            if quote:
+                current.append(char)
+                if char == quote:
+                    quote = None
+            elif char in "\"'":
+                quote = char
+                current.append(char)
+            elif char == ",":
+                items.append("".join(current))
+                current = []
+            else:
+                current.append(char)
+        items.append("".join(current))
+        return [_unquote(item) for item in items if item.strip()]
+    if raw.lower() in ("true", "yes"):
+        return True
+    if raw.lower() in ("false", "no"):
+        return False
+    return _unquote(raw)
+
+
+def split_front_matter(text, source_name):
+    """Split leading YAML front matter from the body.
+
+    Returns (fields dict, body). A small parser for the fields this
+    blog uses — scalar values (optionally quoted), inline [a, b]
+    lists, booleans, and block lists ("key:" followed by "- item"
+    lines). It is not a general YAML parser. A file with no front
+    matter returns ({}, whole text).
+    """
+    lines = text.split("\n")
+    if not lines or lines[0].strip() != "---":
+        return {}, text
+    end = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() in ("---", "..."):
+            end = i
+            break
+    if end is None:
+        raise ValueError("%s: front matter is never closed" % source_name)
+
+    fields = {}
+    current_key = None
+    for line in lines[1:end]:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        item = re.match(r"^\s+-\s+(.*)$", line)
+        if item and current_key is not None:
+            if not isinstance(fields.get(current_key), list):
+                fields[current_key] = []
+            fields[current_key].append(_unquote(item.group(1)))
+            continue
+        pair = re.match(r"^([A-Za-z0-9_-]+):\s*(.*)$", line)
+        if not pair:
+            continue  # tolerate anything we do not understand
+        current_key = pair.group(1)
+        raw = pair.group(2).strip()
+        # Drop an unquoted trailing comment ("value  # note").
+        if raw and raw[0] not in "\"'[":
+            raw = re.split(r"\s+#", raw, maxsplit=1)[0].strip()
+        fields[current_key] = _parse_value(raw) if raw else ""
+    body = "\n".join(lines[end + 1:])
+    return fields, body
+
+
+def render_front_matter(fields):
+    """Render a BonBon YAML front-matter block from ordered pairs."""
+    lines = ["---"]
+    for key, value in fields:
+        lines.append("%s: %s" % (key, value))
+    lines.append("---")
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- links
 
 def rewrite_internal_links(text):
     """Rewrite internal links in Markdown text to the Markdown pages.
 
-    Internal links become site-root-relative paths so they resolve from
-    any folder depth: feed.xml becomes /index-md.xml, and an .html link
-    becomes the matching .md link. External links are left alone.
+    Internal links become site-root-relative paths so they resolve
+    from any folder depth: feed.xml and /feed.xml become
+    /index-md.xml, and an .html link (relative or root-relative)
+    becomes the matching .md link. External links, mailto:, and
+    in-page anchors are left alone; a #fragment is preserved.
     """
     def replace(match):
-        label, target = match.group(1), match.group(2)
-        if target.startswith(("http://", "https://", "mailto:", "/", "#")):
+        label, target = match.group(1), match.group(2).strip()
+        if target.startswith(("http://", "https://", "mailto:", "#")):
             return match.group(0)
-        if target == "feed.xml":
-            return "[%s](/index-md.xml)" % label
-        if target.endswith(".html"):
-            return "[%s](/%s)" % (label, target[:-5] + ".md")
+        path, _, fragment = target.partition("#")
+        suffix = ("#" + fragment) if fragment else ""
+        if path in ("feed.xml", "/feed.xml", "./feed.xml"):
+            return "[%s](/index-md.xml%s)" % (label, suffix)
+        if path.endswith(".html"):
+            path = path[:-5] + ".md"
+            if not path.startswith("/"):
+                path = "/" + path.lstrip("./")
+            return "[%s](%s%s)" % (label, path, suffix)
         return match.group(0)
 
     return _LINK_RE.sub(replace, text)
 
 
-def rewrite_footer_links(text):
-    """Make relative links in the stamped footer site-root-relative.
+def rewrite_footer_links(text, site_url):
+    """Prepare the stamped footer: subscription link host follows
+    site_url, and relative links become site-root-relative (the
+    footer is stamped on pages at every folder depth)."""
+    text = text.replace("https://seanreiser.com/index-md.xml",
+                        site_url + "/index-md.xml")
 
-    The footer is stamped on pages at every folder depth, so a relative
-    link such as ai-disclosure.md would break on dated post pages.
-    Root-relative links resolve from any depth.
-    """
     def replace(match):
         label, target = match.group(1), match.group(2)
         if target.startswith(("http://", "https://", "mailto:", "/")):
@@ -168,20 +284,22 @@ def rewrite_footer_links(text):
     return _LINK_RE.sub(replace, text)
 
 
-def load_footer(repo_dir):
-    """Load footer.md, dropping its leading build-note HTML comment."""
-    text = (repo_dir / "footer.md").read_text(encoding="utf-8")
-    text = re.sub(r"^\s*<!--.*?-->\s*", "", text, flags=re.DOTALL)
-    return rewrite_footer_links(text.strip())
+def load_footer(source_dir, site_url):
+    """Load footer.md, dropping its leading build-note HTML comment.
 
-
-def front_matter(fields):
-    """Render a YAML front-matter block from an ordered list of pairs."""
-    lines = ["---"]
-    for key, value in fields:
-        lines.append("%s: %s" % (key, value))
-    lines.append("---")
-    return "\n".join(lines) + "\n"
+    Looked for in <source-dir>/_tools/ first, then next to this
+    script, so the generator also works when invoked from elsewhere
+    against a fixture tree.
+    """
+    candidates = [source_dir / "_tools" / "footer.md",
+                  Path(__file__).resolve().parent / "footer.md"]
+    for candidate in candidates:
+        if candidate.is_file():
+            text = candidate.read_text(encoding="utf-8")
+            text = re.sub(r"^\s*<!--.*?-->\s*", "", text, flags=re.DOTALL)
+            return rewrite_footer_links(text.strip(), site_url)
+    raise FileNotFoundError(
+        "footer.md not found in %s" % " or ".join(str(c) for c in candidates))
 
 
 def with_footer(body, footer):
@@ -189,18 +307,61 @@ def with_footer(body, footer):
     return body.rstrip() + "\n\n---\n\n" + footer + "\n"
 
 
-def load_posts(repo_dir):
-    """Load posts.json and parse each post source. Returns posts sorted
-    oldest first (chronological order, for urlPrev/urlNext)."""
-    manifest = json.loads((repo_dir / "posts.json").read_text(encoding="utf-8"))
+# ---------------------------------------------------------------- posts
+
+def load_posts(source_dir):
+    """Read _posts/*.md. Returns posts sorted oldest first
+    (chronological order, for urlPrev/urlNext)."""
+    posts_dir = source_dir / "_posts"
+    if not posts_dir.is_dir():
+        print("warning: no _posts directory at %s; building with no "
+              "posts" % posts_dir, file=sys.stderr)
+        return []
     posts = []
-    for entry in manifest["posts"]:
-        source = (repo_dir / "posts" / entry["source"]).read_text(encoding="utf-8")
-        post = dict(entry)
-        post["body"] = rewrite_internal_links(parse_post_body(source))
-        post["pubdate_dt"] = parse_rfc2822(entry["pubDate"])
-        posts.append(post)
-    posts.sort(key=lambda p: p["pubdate_dt"])
+    seen_outputs = {}
+    for path in sorted(posts_dir.glob("*.md")):
+        match = _POST_FILENAME_RE.match(path.name)
+        if not match:
+            print("warning: skipping %s (not YYYY-MM-DD-<slug>.md)"
+                  % path.name, file=sys.stderr)
+            continue
+        slug = match.group(4)
+        fields, body = split_front_matter(
+            path.read_text(encoding="utf-8"), path.name)
+        if "date" in fields and str(fields["date"]).strip():
+            moment = parse_post_date(fields["date"], path.name)
+        else:
+            moment = parse_post_date(
+                "%s-%s-%s" % match.groups()[:3], path.name)
+        post_type = str(fields.get("type", "")).strip().lower()
+        if post_type not in ("short", "long"):
+            post_type = "short" if fields.get("topic") else "long"
+        title = str(fields.get("title", "")).strip()
+        if not title:
+            title = str(fields.get("topic", "")).strip() or slug
+        # Output path follows the post date (as Jekyll's dated
+        # permalink does); slug comes from the filename.
+        output = "%04d/%02d/%02d/%s.md" % (
+            moment.year, moment.month, moment.day, slug)
+        if output in seen_outputs:
+            raise ValueError("duplicate post output %s from %s and %s"
+                             % (output, seen_outputs[output], path.name))
+        seen_outputs[output] = path.name
+        posts.append({
+            "slug": slug,
+            "title": title,
+            "topic": str(fields.get("topic", "")).strip() or None,
+            "type": post_type,
+            "tags": fields.get("tags", []),
+            "pinned": bool(fields.get("pinned")),
+            "pinned_until": fields.get("pinned_until"),
+            "moment": moment,
+            "pubDate": format_rfc2822(moment),
+            "date_label": date_label(moment),
+            "output": output,
+            "body": rewrite_internal_links(body.strip()) + "\n",
+        })
+    posts.sort(key=lambda p: (p["moment"], p["slug"]))
     return posts
 
 
@@ -215,16 +376,11 @@ def neighbours(posts):
 
 
 def post_page_header(post):
-    """The visible title/date header at the top of a single post page.
+    """Visible title/date header at the top of a single post page.
 
-    BonBon shows the front-matter title only in the browser tab, not
-    on the page, so a reader opening a post directly would see no
-    title or date. Long posts get an H1 with the title plus a date
-    line; short posts have no title, so they get an H1 with the date
-    and no separate date line. This header is added at post-page
-    render time only: the home page supplies its own H2 heading and
-    date for each post, and the feed carries the bare post text, so
-    neither repeats it.
+    Added at post-page render time only: the home page supplies its
+    own H2 heading and date for each post, and the feed carries the
+    bare post text, so neither repeats it.
     """
     if post["type"] == "long":
         return "# %s\n\n%s\n\n" % (post["title"], post["date_label"])
@@ -242,19 +398,21 @@ def render_post_page(post, prev_path, next_path, footer):
     if next_path:
         fields.append(("urlNext", next_path))
     body = post_page_header(post) + post["body"]
-    return front_matter(fields) + "\n" + with_footer(body, footer)
+    return render_front_matter(fields) + "\n" + with_footer(body, footer)
 
 
 def render_home(posts, footer):
-    """The Markdown home page: header, Recent posts, full text of every
-    post in plain newest-first date order, footer at the end. No pinned
-    post in Markdown: every post appears once, in date order."""
-    ordered = sorted(posts, key=lambda p: p["pubdate_dt"], reverse=True)
-
+    """index.md: header, menu, Recent posts, full text of the 10
+    newest posts in plain newest-first order (pinned not special),
+    footer at the end."""
+    ordered = sorted(posts, key=lambda p: (p["moment"], p["slug"]),
+                     reverse=True)[:HOME_POST_LIMIT]
     parts = []
     parts.append("# [%s](index.md)" % SITE_TITLE)
     parts.append("")
-    parts.append("[Home](index.md) | [Contact](contact.md) | [About](about.md) | [Archives](archives.md)")
+    parts.append("[Home](index.md) | [About Seán](about.md) | "
+                 "[Contact Information](contact.md) | "
+                 "[Archives](archives.md)")
     parts.append("")
     parts.append("## Recent posts")
     for post in ordered:
@@ -274,84 +432,16 @@ def render_home(posts, footer):
     return "\n".join(parts) + "\n"
 
 
-def extract_about(repo_dir):
-    """About body: the three real paragraphs from about-page-text.md,
-    with the drafting labels ("Paragraph 1:") and file notes dropped."""
-    text = (repo_dir / "about-page-text.md").read_text(encoding="utf-8")
-    section = text.split("## About", 1)[1]
-    paragraphs = []
-    for line in section.split("\n"):
-        line = line.strip()
-        match = re.match(r"^Paragraph \d+: (.*)$", line)
-        if match:
-            paragraphs.append(match.group(1))
-    text = "\n\n".join(paragraphs)
-    # The retained text notes in parentheses that the email address is a
-    # mailto link; make it a real link instead of keeping the note.
-    text = text.replace(
-        "write to blog@seanreiser.com. "
-        "(The email links to mailto:blog@seanreiser.com.)",
-        "write to [blog@seanreiser.com](mailto:blog@seanreiser.com).")
-    return text + "\n"
-
-
-def extract_contact(repo_dir):
-    """Contact body: intro paragraph plus the contact list, with the
-    drafting notes dropped and the list lines turned into real links."""
-    text = (repo_dir / "contact-page-text.md").read_text(encoding="utf-8")
-    section = text.split("## Contact", 1)[1]
-    lines = [line.strip() for line in section.split("\n")]
-    # Drop the trailing design note ("No Bluesky link. No contact form.").
-    lines = [line for line in lines if not line.startswith("No Bluesky")]
-    body_lines = []
-    for line in lines:
-        match = re.match(r"^- (\w+) — (\S+) — (\S+)$", line)
-        if match:
-            label, shown, target = match.groups()
-            body_lines.append("- %s: [%s](%s)" % (label, shown, target))
-        elif line:
-            body_lines.append(line)
-    # Tight list: list items sit on adjacent lines, blocks separated by
-    # blank lines.
-    text = "\n\n".join(body_lines)
-    text = text.replace("\n\n- ", "\n- ")
-    return text + "\n"
-
-
-def extract_ai_disclosure(repo_dir):
-    """AI disclosure body: the full draft minus the title line, the
-    draft/status lines, and the trailing notes-to-Seán section."""
-    text = (repo_dir / "ai-disclosure-page-draft.md").read_text(encoding="utf-8")
-    lines = text.split("\n")
-    kept = []
-    for line in lines:
-        if line.startswith("# AI disclosure"):
-            continue
-        if line.startswith(("Draft — ", "Status: ")):
-            continue
-        if line.startswith("Notes for Seán:"):
-            break
-        kept.append(line)
-    body = "\n".join(kept)
-    # Drop the horizontal rule that separated the draft from its notes.
-    body = re.sub(r"\n---\s*$", "", body.rstrip())
-    return body.strip() + "\n"
-
-
 def render_static(title, body, footer):
     fields = [("title", title), ("author", AUTHOR)]
-    return front_matter(fields) + "\n" + with_footer(body, footer)
+    return render_front_matter(fields) + "\n" + with_footer(body, footer)
 
 
 def render_archives(posts, footer):
-    """Markdown archive pages: an index plus one page per month.
-
-    Filenames (not decided yet when this was written; flag for Seán):
-    archives.md for the index, archives/YYYY-MM.md for each month.
-    """
+    """archives.md index plus one archives/YYYY-MM.md page per month."""
     months = {}
     for post in posts:
-        key = (post["pubdate_dt"].year, post["pubdate_dt"].month)
+        key = (post["moment"].year, post["moment"].month)
         months.setdefault(key, []).append(post)
     month_keys = sorted(months, reverse=True)
 
@@ -372,12 +462,14 @@ def render_archives(posts, footer):
     month_pages = {}
     for year, month in month_keys:
         month_posts = sorted(months[(year, month)],
-                             key=lambda p: p["pubdate_dt"], reverse=True)
+                             key=lambda p: (p["moment"], p["slug"]),
+                             reverse=True)
         label = datetime(year, month, 1).strftime("%B %Y")
         parts = ["---", "title: %s" % label, "author: %s" % AUTHOR, "---", "",
                  "# %s" % label, ""]
         for post in month_posts:
-            display = post.get("topic") or post["title"]
+            display = post["topic"] if post["type"] == "short" \
+                and post["topic"] else post["title"]
             parts.append("- [%s](/%s) — %s" % (
                 display, post["output"], post["date_label"]))
         parts.append("")
@@ -389,13 +481,13 @@ def render_archives(posts, footer):
     return index_text, month_pages
 
 
-def render_toc(posts):
-    """toc.opml: a calendar tree of years holding months holding days.
-    Each day is a date label plus a link to that day's Markdown file.
-    A day with more than one post links to that day's newest post."""
+def render_toc(posts, site_url):
+    """.well-known/toc.opml: calendar tree year > month > day. Each
+    day is a date label plus an absolute link to that day's newest
+    post .md."""
     by_day = {}
     for post in posts:
-        by_day.setdefault(post["pubdate_dt"].date(), []).append(post)
+        by_day.setdefault(post["moment"].date(), []).append(post)
     days = sorted(by_day, reverse=True)
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -413,10 +505,12 @@ def render_toc(posts):
             month_label = datetime(year, month, 1).strftime("%B")
             lines.append('      <outline text="%s">' % month_label)
             for day in years[year][month]:
-                newest = max(by_day[day], key=lambda p: p["pubdate_dt"])
-                label = day.strftime("%B %-d, %Y")
+                newest = max(by_day[day],
+                             key=lambda p: (p["moment"], p["slug"]))
+                label = date_label(datetime(day.year, day.month, day.day))
                 lines.append('        <outline text="%s" url="%s/%s" />' % (
-                    label, SITE_URL, newest["output"]))
+                    xml_escape(label, {'"': "&quot;"}),
+                    site_url, newest["output"]))
             lines.append('      </outline>')
         lines.append('    </outline>')
     lines.append('  </body>')
@@ -427,8 +521,9 @@ def render_toc(posts):
 def _html_paragraphs(body_markdown):
     """Render body paragraphs as HTML <p> elements, for the feed.
 
-    Only Markdown links are converted; everything else is carried over
-    as plain text. Used for the long-post feed descriptions."""
+    Only Markdown links are converted; everything else is carried
+    over as plain text. Used for the long-post feed descriptions.
+    """
     html_parts = []
     for paragraph in body_markdown.strip().split("\n\n"):
         paragraph = paragraph.replace("\n", " ")
@@ -439,24 +534,26 @@ def _html_paragraphs(body_markdown):
     return "".join(html_parts)
 
 
-def render_feed(posts):
-    """index-md.xml: the Markdown RSS feed. Same posts as feed.xml, but
-    linking to the .md pages. lastBuildDate is the newest post's pubDate
-    so re-running the build produces identical output."""
-    ordered = sorted(posts, key=lambda p: p["pubdate_dt"], reverse=True)
-    last_build = format_rfc2822(ordered[0]["pubdate_dt"])
+def render_feed(posts, site_url):
+    """index-md.xml: the Markdown RSS feed. Same posts as feed.xml,
+    but linking to the .md pages. lastBuildDate is the newest post's
+    pubDate so re-running the build produces identical output."""
+    ordered = sorted(posts, key=lambda p: (p["moment"], p["slug"]),
+                     reverse=True)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
              '  <channel>',
              '    <title>%s</title>' % xml_escape(SITE_TITLE),
-             '    <link>%s/index.md</link>' % SITE_URL,
+             '    <link>%s/index.md</link>' % site_url,
              '    <description>%s</description>' % xml_escape(TAGLINE),
-             '    <language>en-us</language>',
-             '    <lastBuildDate>%s</lastBuildDate>' % last_build,
-             '    <atom:link href="%s/index-md.xml" rel="self" '
-             'type="application/rss+xml" />' % SITE_URL]
+             '    <language>en-us</language>']
+    if ordered:
+        lines.append('    <lastBuildDate>%s</lastBuildDate>'
+                     % format_rfc2822(ordered[0]["moment"]))
+    lines.append('    <atom:link href="%s/index-md.xml" rel="self" '
+                 'type="application/rss+xml" />' % site_url)
     for post in ordered:
-        url = "%s/%s" % (SITE_URL, post["output"])
+        url = "%s/%s" % (site_url, post["output"])
         lines.append('    <item>')
         lines.append('      <title>%s</title>' % xml_escape(post["title"]))
         lines.append('      <link>%s</link>' % url)
@@ -473,6 +570,22 @@ def render_feed(posts):
     return "\n".join(lines) + "\n"
 
 
+# ----------------------------------------------------------------- build
+
+def config_site_url(source_dir):
+    """The url: value from _config.yml, parsed simply, or None."""
+    config = source_dir / "_config.yml"
+    if not config.is_file():
+        return None
+    for line in config.read_text(encoding="utf-8").split("\n"):
+        match = re.match(r"^url:\s*(.+?)\s*$", line)
+        if match:
+            value = _unquote(re.split(r"\s+#", match.group(1),
+                                      maxsplit=1)[0].strip())
+            return value.rstrip("/") or None
+    return None
+
+
 def write(site_dir, rel_path, content):
     path = site_dir / rel_path
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -480,9 +593,10 @@ def write(site_dir, rel_path, content):
     return rel_path
 
 
-def build(repo_dir, site_dir):
-    footer = load_footer(repo_dir)
-    posts = load_posts(repo_dir)
+def build(source_dir, site_dir, site_url):
+    site_url = site_url.rstrip("/")
+    footer = load_footer(source_dir, site_url)
+    posts = load_posts(source_dir)
     near = neighbours(posts)
     written = []
 
@@ -493,12 +607,18 @@ def build(repo_dir, site_dir):
             render_post_page(post, prev_path, next_path, footer)))
 
     written.append(write(site_dir, "index.md", render_home(posts, footer)))
-    written.append(write(site_dir, "about.md", render_static(
-        "About", extract_about(repo_dir), footer)))
-    written.append(write(site_dir, "contact.md", render_static(
-        "Contact", extract_contact(repo_dir), footer)))
-    written.append(write(site_dir, "ai-disclosure.md", render_static(
-        "AI disclosure", extract_ai_disclosure(repo_dir), footer)))
+
+    for filename, title, output_name in STATIC_PAGES:
+        source = source_dir / filename
+        if not source.is_file():
+            print("warning: static page source %s not found; skipping %s"
+                  % (source, output_name), file=sys.stderr)
+            continue
+        _fields, body = split_front_matter(
+            source.read_text(encoding="utf-8"), filename)
+        body = rewrite_internal_links(body.strip()) + "\n"
+        written.append(write(site_dir, output_name,
+                             render_static(title, body, footer)))
 
     index_text, month_pages = render_archives(posts, footer)
     written.append(write(site_dir, "archives.md", index_text))
@@ -506,21 +626,40 @@ def build(repo_dir, site_dir):
         written.append(write(site_dir, rel_path, text))
 
     written.append(write(site_dir, ".well-known/toc.opml",
-                         render_toc(posts)))
-    written.append(write(site_dir, "index-md.xml", render_feed(posts)))
+                         render_toc(posts, site_url)))
+    written.append(write(site_dir, "index-md.xml",
+                         render_feed(posts, site_url)))
     return written
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="Build the Markdown (BonBon) version of the blog.")
-    parser.add_argument("--site-dir", required=True,
-                        help="Directory the generated Markdown files go "
-                             "into (the blog repository checkout).")
+        description="Build the Markdown (BonBon) version of the blog "
+                    "from the Jekyll source.")
+    parser.add_argument("--source-dir",
+                        help="Jekyll source directory "
+                             "(default: parent of _tools).")
+    parser.add_argument("--site-dir",
+                        help="Output directory, the built _site "
+                             "(default: <source-dir>/_site).")
+    parser.add_argument("--site-url",
+                        help="Absolute site URL, no trailing slash "
+                             "(default: url: from _config.yml, else %s)."
+                             % DEFAULT_SITE_URL)
     args = parser.parse_args(argv)
-    repo_dir = Path(__file__).resolve().parent
-    site_dir = Path(args.site_dir).expanduser().resolve()
-    written = build(repo_dir, site_dir)
+
+    if args.source_dir:
+        source_dir = Path(args.source_dir).expanduser().resolve()
+    else:
+        source_dir = Path(__file__).resolve().parent.parent
+    if args.site_dir:
+        site_dir = Path(args.site_dir).expanduser().resolve()
+    else:
+        site_dir = source_dir / "_site"
+    site_url = (args.site_url or config_site_url(source_dir)
+                or DEFAULT_SITE_URL)
+
+    written = build(source_dir, site_dir, site_url)
     for rel_path in written:
         print("wrote %s" % rel_path)
     print("done: %d files" % len(written))
