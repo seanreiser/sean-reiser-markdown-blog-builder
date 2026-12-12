@@ -2,6 +2,36 @@
   "author": "Seán Reiser",
   "posts": [
     {
+      "date_label": "July 1, 2026",
+      "output": "2026/07/01/smart-glasses-and-ai-make-the-world-accessible.md",
+      "pubDate": "Wed, 01 Jul 2026 21:45:00 -0400",
+      "source": "short-2026-07-01-smart-glasses-and-ai-make-the-world-accessible.md",
+      "tags": [
+        "smart glasses",
+        "accessibility",
+        "AI",
+        "blindness"
+      ],
+      "title": "Short post — July 1, 2026: Smart glasses and AI make the world accessible",
+      "topic": "Smart glasses and AI make the world accessible",
+      "type": "short"
+    },
+    {
+      "date_label": "November 30, 2026",
+      "output": "2026/11/30/the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
+      "pubDate": "Mon, 30 Nov 2026 09:50:00 -0500",
+      "source": "long-2026-11-30-the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
+      "tags": [
+        "smart glasses",
+        "accessibility",
+        "blindness",
+        "privacy",
+        "Meta"
+      ],
+      "title": "The Smart Glasses Crackdown and the People It Locks Out",
+      "type": "long"
+    },
+    {
       "date_label": "December 3, 2026",
       "output": "2026/12/03/doordash-breach.md",
       "pubDate": "Thu, 03 Dec 2026 21:45:00 -0500",
@@ -87,6 +117,21 @@
       ],
       "title": "Short post — December 9, 2026: AI limits",
       "topic": "AI limits",
+      "type": "short"
+    },
+    {
+      "date_label": "December 9, 2026",
+      "output": "2026/12/09/humanware-on-ai-smart-glasses-and-vision-loss.md",
+      "pubDate": "Wed, 09 Dec 2026 19:15:00 -0500",
+      "source": "short-2026-12-09-humanware-on-ai-smart-glasses-and-vision-loss.md",
+      "tags": [
+        "smart glasses",
+        "accessibility",
+        "blindness",
+        "AI"
+      ],
+      "title": "Short post — December 9, 2026: HumanWare on AI smart glasses and vision loss",
+      "topic": "HumanWare on AI smart glasses and vision loss",
       "type": "short"
     },
     {

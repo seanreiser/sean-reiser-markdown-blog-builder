@@ -58,6 +58,11 @@ Outputs (all under --site-dir)
   "About Seán" / "Contact Information" / "AI disclosure".
 - archives.md index plus archives/YYYY-MM.md month pages listing
   posts newest first (topic label for short posts, title for long).
+- topics/<slug>.md per tag enabled in `topic_pages` in _config.yml:
+  the Markdown twin of the generated topic page, listing every post
+  carrying that tag, newest first, same display style as the
+  archives month pages. No hardcoded list, no intro text; enabling
+  another topic is a config change.
 - .well-known/toc.opml: calendar tree year > month > day; each day
   links (absolute URL) to that day's newest post .md.
 - index-md.xml: Markdown RSS feed; channel link <site-url>/index.md,
@@ -481,6 +486,74 @@ def render_archives(posts, footer):
     return index_text, month_pages
 
 
+def slugify(tag):
+    """Tag -> URL slug, matching Jekyll's slugify for plain tags:
+    lowercase, runs of non-alphanumerics become one hyphen."""
+    slug = re.sub(r"[^a-z0-9]+", "-", tag.lower()).strip("-")
+    return slug
+
+
+def topic_label(tag):
+    """Heading form of a tag: first letter capitalised, rest as
+    written ("smart glasses" -> "Smart glasses")."""
+    return tag[:1].upper() + tag[1:]
+
+
+def config_topic_pages(source_dir):
+    """The topic_pages list from _config.yml (enabled topic tags).
+
+    Accepts a block list ("topic_pages:" then "- tag" lines) or an
+    inline list ("topic_pages: [a, b]"). Returns [] when absent.
+    """
+    config = source_dir / "_config.yml"
+    if not config.is_file():
+        return []
+    lines = config.read_text(encoding="utf-8").split("\n")
+    for i, line in enumerate(lines):
+        match = re.match(r"^topic_pages:\s*(.*)$", line)
+        if not match:
+            continue
+        raw = match.group(1).strip()
+        if raw.startswith("["):
+            value = _parse_value(raw)
+            return [str(tag).strip() for tag in value if str(tag).strip()]
+        tags = []
+        for following in lines[i + 1:]:
+            item = re.match(r"^\s+-\s+(.*)$", following)
+            if item:
+                tags.append(_unquote(
+                    re.split(r"\s+#", item.group(1), maxsplit=1)[0].strip()))
+            elif following.strip() and not following.lstrip().startswith("#"):
+                break
+        return [tag for tag in tags if tag]
+    return []
+
+
+def render_topics(posts, topic_tags, footer):
+    """topics/<slug>.md per enabled tag: the Markdown twin of the
+    generated topic page. Generated from the tag, newest first,
+    same listing style as the archives month pages."""
+    pages = {}
+    for tag in topic_tags:
+        tagged = sorted(
+            (post for post in posts if tag in (post["tags"] or [])),
+            key=lambda p: (p["moment"], p["slug"]), reverse=True)
+        label = topic_label(tag)
+        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR, "---", "",
+                 "# %s" % label, ""]
+        for post in tagged:
+            display = post["topic"] if post["type"] == "short" \
+                and post["topic"] else post["title"]
+            parts.append("- [%s](/%s) — %s" % (
+                display, post["output"], post["date_label"]))
+        parts.append("")
+        parts.append("---")
+        parts.append("")
+        parts.append(footer)
+        pages["topics/%s.md" % slugify(tag)] = "\n".join(parts) + "\n"
+    return pages
+
+
 def render_toc(posts, site_url):
     """.well-known/toc.opml: calendar tree year > month > day. Each
     day is a date label plus an absolute link to that day's newest
@@ -623,6 +696,11 @@ def build(source_dir, site_dir, site_url):
     index_text, month_pages = render_archives(posts, footer)
     written.append(write(site_dir, "archives.md", index_text))
     for rel_path, text in sorted(month_pages.items()):
+        written.append(write(site_dir, rel_path, text))
+
+    topic_pages = render_topics(posts, config_topic_pages(source_dir),
+                                footer)
+    for rel_path, text in sorted(topic_pages.items()):
         written.append(write(site_dir, rel_path, text))
 
     written.append(write(site_dir, ".well-known/toc.opml",
