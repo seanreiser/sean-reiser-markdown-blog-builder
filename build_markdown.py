@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Markdown (BonBon) version of the iSEÁNREISER blog.
+"""Build the Markdown (BonBon) version of the SeanReiser.com blog.
 
 Input is the Jekyll source tree; output goes into the built site
 directory (``_site``) alongside the HTML twins, so swapping .html for
