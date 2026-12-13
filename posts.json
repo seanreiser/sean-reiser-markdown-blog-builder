@@ -261,6 +261,19 @@
    "title": "Short post \u2014 December 12, 2026: Elite hackers and unreleased AI models",
    "topic": "Elite hackers and unreleased AI models",
    "type": "short"
+  },
+  {
+   "date_label": "December 20, 2026",
+   "output": "2026/12/20/happy-holidays.md",
+   "pubDate": "Sun, 20 Dec 2026 09:00:00 -0500",
+   "source": "long-2026-12-20-happy-holidays.md",
+   "tags": [
+    "holidays",
+    "Christmas",
+    "New York"
+   ],
+   "title": "Happy Holidays",
+   "type": "long"
   }
  ],
  "site_title": "iSE\u00c1NREISER",
