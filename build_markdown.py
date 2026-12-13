@@ -14,12 +14,12 @@ Usage (run after the Jekyll build, e.g. from the site repo root):
     python3 _tools/build_markdown.py \
         --source-dir <jekyll source> \
         --site-dir <output _site> \
-        --site-url https://seanreiser.github.io
+        --site-url https://seanreiser.com
 
 Defaults: --source-dir is the parent of this script's _tools folder;
 --site-dir is <source-dir>/_site; --site-url comes from the ``url:``
 line of <source-dir>/_config.yml if present, else
-https://seanreiser.github.io. Python 3 standard library only.
+https://seanreiser.com. Python 3 standard library only.
 
 Inputs
 ------
@@ -87,7 +87,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 SITE_TITLE = "SeanReiser.com"
-DEFAULT_SITE_URL = "https://seanreiser.github.io"
+DEFAULT_SITE_URL = "https://seanreiser.com"
 AUTHOR = "Seán Reiser"
 TAGLINE = "~ is where the <3 is"
 # BonBon front-matter image: the picture that stands for the page
