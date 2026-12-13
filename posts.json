@@ -17,6 +17,71 @@
    "type": "short"
   },
   {
+   "date_label": "October 10, 2026",
+   "output": "2026/10/10/why-i-ask-ai-for-help-with-web-forms.md",
+   "pubDate": "Sat, 10 Oct 2026 19:09:00 -0400",
+   "source": "long-2026-10-10-why-i-ask-ai-for-help-with-web-forms.md",
+   "tags": [
+    "AI",
+    "accessibility",
+    "blindness"
+   ],
+   "title": "Why I Ask AI for Help With Web Forms",
+   "type": "long"
+  },
+  {
+   "date_label": "November 17, 2026",
+   "output": "2026/11/17/ai-is-on-both-sides-now.md",
+   "pubDate": "Tue, 17 Nov 2026 23:37:00 -0500",
+   "source": "long-2026-11-17-ai-is-on-both-sides-now.md",
+   "tags": [
+    "AI",
+    "security"
+   ],
+   "title": "AI Is on Both Sides Now",
+   "type": "long"
+  },
+  {
+   "date_label": "November 19, 2026",
+   "output": "2026/11/19/sticky-note-password.md",
+   "pubDate": "Thu, 19 Nov 2026 10:37:00 -0500",
+   "source": "short-2026-11-19-sticky-note-password.md",
+   "tags": [
+    "security"
+   ],
+   "title": "Short post \u2014 November 19, 2026: Who needs AI exploits when we can just find the passwords on a sticky note?",
+   "topic": "Who needs AI exploits when we can just find the passwords on a sticky note?",
+   "type": "short"
+  },
+  {
+   "date_label": "November 20, 2026",
+   "output": "2026/11/20/tweet-graphic-description.md",
+   "pubDate": "Fri, 20 Nov 2026 10:03:00 -0500",
+   "source": "short-2026-11-20-tweet-graphic-description.md",
+   "tags": [
+    "AI",
+    "accessibility",
+    "blindness"
+   ],
+   "title": "Short post \u2014 November 20, 2026: Put the tweet text in the description",
+   "topic": "Put the tweet text in the description",
+   "type": "short"
+  },
+  {
+   "date_label": "November 29, 2026",
+   "output": "2026/11/29/gpt-62-astra-historical-mystery.md",
+   "pubDate": "Sun, 29 Nov 2026 13:33:00 -0500",
+   "source": "short-2026-11-29-gpt-62-astra-historical-mystery.md",
+   "tags": [
+    "AI",
+    "history",
+    "science"
+   ],
+   "title": "Short post \u2014 November 29, 2026: GPT-6.2 Astra solves a historical mystery",
+   "topic": "GPT-6.2 Astra solves a historical mystery",
+   "type": "short"
+  },
+  {
    "date_label": "November 30, 2026",
    "output": "2026/11/30/the-smart-glasses-crackdown-and-the-people-it-locks-out.md",
    "pubDate": "Mon, 30 Nov 2026 09:50:00 -0500",
@@ -30,6 +95,34 @@
    ],
    "title": "The Smart Glasses Crackdown and the People It Locks Out",
    "type": "long"
+  },
+  {
+   "date_label": "December 3, 2026",
+   "output": "2026/12/03/stupidity-can-outdo-ai.md",
+   "pubDate": "Thu, 03 Dec 2026 12:47:00 -0500",
+   "source": "short-2026-12-03-stupidity-can-outdo-ai.md",
+   "tags": [
+    "AI",
+    "security"
+   ],
+   "title": "Short post \u2014 December 3, 2026: Stupidity can outdo AI any day",
+   "topic": "Stupidity can outdo AI any day",
+   "type": "short"
+  },
+  {
+   "date_label": "December 3, 2026",
+   "output": "2026/12/03/i-wonder-what-people-are-thinking.md",
+   "pubDate": "Thu, 03 Dec 2026 13:47:00 -0500",
+   "source": "short-2026-12-03-i-wonder-what-people-are-thinking.md",
+   "tags": [
+    "blindness",
+    "AI",
+    "life",
+    "accessibility"
+   ],
+   "title": "Short post \u2014 December 3, 2026: I wonder what people are thinking",
+   "topic": "I wonder what people are thinking",
+   "type": "short"
   },
   {
    "date_label": "December 3, 2026",
