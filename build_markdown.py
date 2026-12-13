@@ -86,7 +86,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-SITE_TITLE = "iSEÁNREISER"
+SITE_TITLE = "SeanReiser.com"
 DEFAULT_SITE_URL = "https://seanreiser.github.io"
 AUTHOR = "Seán Reiser"
 TAGLINE = "~ is where the <3 is"
