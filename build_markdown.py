@@ -27,9 +27,11 @@ Inputs
   layout, title (long posts: just the title, e.g. "Reboot"; short
   posts: "Short post — December 10, 2026: Sans AI"), topic (short
   posts only, label without date), date (2026-12-10 21:30:00 -0500),
-  type (short|long), tags (inline [a, b] list), and optionally
-  pinned / pinned_until (Reboot only; parsed but not used here — see
-  below). The body is plain Markdown.
+  type (short|long), tags (inline [a, b] list), optionally subtitle
+  (long posts only; shown under the title and carried into the
+  Markdown feed), and optionally pinned / pinned_until (Reboot only;
+  parsed but not used here — see below). The body is plain Markdown.
+  Posts tagged "AI tips" get the shared closing note after the body.
 - <source-dir>/about.md, contact.md, ai-disclosure.md: Jekyll static
   pages. Their front matter is stripped and their bodies are reused
   for the BonBon versions; the Jekyll source files are never copied
@@ -94,6 +96,19 @@ TAGLINE = "~ is where the <3 is"
 # (share card). The i by itself, current branding.
 SITE_IMAGE_PATH = "/icon-i.png"
 HOME_POST_LIMIT = 10
+AI_TIPS_TAG = "AI tips"
+AI_TIPS_CLOSING_NOTE_HTML = (
+    '<aside aria-label="Support these AI tips">'
+    '<h2>Support these AI tips</h2>'
+    '<p>If you decide to try Muse, please consider using my referral '
+    'code. Please <a href="https://muse.ai/join">join Muse</a>, '
+    'then redeem code <strong><code>VOJBDI</code></strong> in Settings '
+    'within 48 hours of joining. We will both receive 1 billion Muse '
+    'tokens.</p>'
+    '<p>Using the code helps support the time I spend experimenting '
+    'with Muse and writing more of these tips. There is no obligation, '
+    'and these articles will remain free whether you use my code or '
+    'not.</p></aside>')
 
 # Static pages: Jekyll source filename -> BonBon title. The output
 # filename is the same as the source filename, in --site-dir.
@@ -316,6 +331,32 @@ def with_footer(body, footer):
     return body.rstrip() + "\n\n---\n\n" + footer + "\n"
 
 
+def ai_tips_closing_note_markdown(heading_level=2):
+    """The shared AI tips closing note in Markdown.
+
+    Wording mirrors _includes/ai_tips_closing_note.html; update both
+    if the referral offer changes.
+    """
+    return (
+        "%s Support these AI tips\n\n"
+        "If you decide to try Muse, please consider using my referral "
+        "code. Please [join Muse](https://muse.ai/join), then redeem "
+        "code **VOJBDI** in Settings within 48 hours of joining. We will "
+        "both receive 1 billion Muse tokens.\n\n"
+        "Using the code helps support the time I spend experimenting "
+        "with Muse and writing more of these tips. There is no "
+        "obligation, and these articles will remain free whether you "
+        "use my code or not.\n"
+    ) % ("#" * heading_level)
+
+
+def post_body_with_closing_note(post, heading_level=2):
+    body = post["body"].rstrip() + "\n"
+    if AI_TIPS_TAG in (post["tags"] or []):
+        body += "\n" + ai_tips_closing_note_markdown(heading_level)
+    return body
+
+
 # ---------------------------------------------------------------- posts
 
 def load_posts(source_dir):
@@ -367,6 +408,7 @@ def load_posts(source_dir):
             "slug": slug,
             "title": title,
             "topic": str(fields.get("topic", "")).strip() or None,
+            "subtitle": str(fields.get("subtitle", "")).strip() or None,
             "type": post_type,
             "tags": fields.get("tags", []),
             "pinned": bool(fields.get("pinned")),
@@ -399,7 +441,10 @@ def post_page_header(post):
     bare post text, so neither repeats it.
     """
     if post["type"] == "long":
-        return "# %s\n\n%s\n\n" % (post["title"], post["date_label"])
+        header = "# %s\n\n" % post["title"]
+        if post.get("subtitle"):
+            header += "*%s*\n\n" % post["subtitle"]
+        return header + "%s\n\n" % post["date_label"]
     return "# %s\n\n" % post["date_label"]
 
 
@@ -407,6 +452,8 @@ def render_post_page(post, prev_path, next_path, footer, site_url):
     fields = []
     if post["type"] == "long":
         fields.append(("title", post["title"]))
+        if post.get("subtitle"):
+            fields.append(("subtitle", post["subtitle"]))
     fields.append(("author", AUTHOR))
     fields.append(("pubDate", post["pubDate"]))
     fields.append(("image", site_url + SITE_IMAGE_PATH))
@@ -414,7 +461,7 @@ def render_post_page(post, prev_path, next_path, footer, site_url):
         fields.append(("urlPrev", prev_path))
     if next_path:
         fields.append(("urlNext", next_path))
-    body = post_page_header(post) + post["body"]
+    body = post_page_header(post) + post_body_with_closing_note(post)
     return render_front_matter(fields) + "\n" + with_footer(body, footer)
 
 
@@ -437,11 +484,15 @@ def render_home(posts, footer):
         if post["type"] == "long":
             parts.append("## %s" % post["title"])
             parts.append("")
+            if post.get("subtitle"):
+                parts.append("*%s*" % post["subtitle"])
+                parts.append("")
             parts.append(post["date_label"])
         else:
             parts.append("## %s" % post["date_label"])
         parts.append("")
-        parts.append(post["body"].rstrip())
+        parts.append(post_body_with_closing_note(
+            post, heading_level=3).rstrip())
         parts.append("")
         parts.append("---")
     parts.append("")
@@ -649,9 +700,17 @@ def render_feed(posts, site_url):
         lines.append('      <guid isPermaLink="true">%s</guid>' % url)
         lines.append('      <pubDate>%s</pubDate>' % post["pubDate"])
         if post["type"] == "long":
-            description = "<![CDATA[%s]]>" % _html_paragraphs(post["body"])
+            description_html = ""
+            if post.get("subtitle"):
+                description_html += "<p><em>%s</em></p>" % xml_escape(
+                    post["subtitle"])
+            description_html += _html_paragraphs(post["body"])
+            if AI_TIPS_TAG in (post["tags"] or []):
+                description_html += AI_TIPS_CLOSING_NOTE_HTML
+            description = "<![CDATA[%s]]>" % description_html
         else:
-            description = xml_escape(post["body"].strip())
+            description = xml_escape(
+                post_body_with_closing_note(post).strip())
         lines.append('      <description>%s</description>' % description)
         lines.append('    </item>')
     lines.append('  </channel>')

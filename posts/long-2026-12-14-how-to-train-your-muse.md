@@ -1,12 +1,11 @@
 ---
 title: "How to Train Your Muse"
+subtitle: "Using Your Facebook History to Teach It Your Interests and Your Voice"
 date: 2026-12-14 13:13:00 -0500
 type: long
 tags: [AI, AI tips, Muse, Facebook, writing, editing, privacy]
 description: "Teach Muse your interests and writing voice from your Facebook history, correct what it gets wrong, and use it as an editor, not a ghostwriter."
 ---
-*Using Your Facebook History to Teach It Your Interests and Your Voice*
-
 A new AI assistant starts out knowing almost nothing about you, which is strange for something supposed to help you write, recommend things you might care about, and understand half an instruction. Facebook already has years of evidence: the groups you joined, the posts you wrote, and the items you saved. I decided to put that history to work, not to train Muse to write instead of me, but to train it to recognize my interests and my voice well enough to help me draft, edit, assess tone, and tell me when something I have written no longer sounds like me.
 
 There are two reasons for doing this with Muse. First, Meta already has years of my Facebook history and the evidence from which interests can be inferred. Usually, that collection works to Meta's advantage. This time, I get to use it to mine. Second, doing it inside Muse means I am repurposing information I already provided instead of handing the same personal history to another company and feeding another beast. That does not mean no new information is created, because Muse remembers the conclusions and corrections that come out of the process. The difference is that I did not have to give my history to yet another company to get the benefit.
