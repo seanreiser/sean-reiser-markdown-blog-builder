@@ -470,6 +470,22 @@
       "title": "Short post \u2014 December 14, 2026: OpenAI Skydive and accessibility",
       "topic": "OpenAI Skydive and accessibility",
       "type": "short"
+    },
+    {
+      "date_label": "December 15, 2026",
+      "output": "2026/12/15/ny-utilities-encryption-upgrades.md",
+      "pubDate": "Tue, 15 Dec 2026 06:29:00 -0500",
+      "source": "short-2026-12-15-ny-utilities-encryption-upgrades.md",
+      "tags": [
+        "security",
+        "encryption",
+        "post-quantum",
+        "New York",
+        "critical infrastructure"
+      ],
+      "title": "Short post \u2014 December 15, 2026: New York orders utilities to speed up encryption upgrades",
+      "topic": "New York orders utilities to speed up encryption upgrades",
+      "type": "short"
     }
   ],
   "site_title": "iSE\u00c1NREISER",
