@@ -82,6 +82,7 @@ is the newest post's pubDate, not the build time).
 """
 
 import argparse
+import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -448,7 +449,7 @@ def post_page_header(post):
     return "# %s\n\n" % post["date_label"]
 
 
-def render_post_page(post, prev_path, next_path, footer, site_url):
+def render_post_page(post, prev_path, next_path, footer, site_url, enabled=()):
     fields = []
     if post["type"] == "long":
         fields.append(("title", post["title"]))
@@ -462,6 +463,10 @@ def render_post_page(post, prev_path, next_path, footer, site_url):
     if next_path:
         fields.append(("urlNext", next_path))
     body = post_page_header(post) + post_body_with_closing_note(post)
+    linked = [t for t in (post["tags"] or []) if t in enabled]
+    if linked:
+        body += "\n\nTopics: " + " · ".join(
+            "[%s](/topics/%s.md)" % (t, slugify(t)) for t in linked)
     return render_front_matter(fields) + "\n" + with_footer(body, footer)
 
 
@@ -595,19 +600,45 @@ def config_topic_pages(source_dir):
     return []
 
 
-def render_topics(posts, topic_tags, footer, site_url):
-    """topics/<slug>.md per enabled tag: the Markdown twin of the
-    generated topic page. Generated from the tag, newest first,
-    same listing style as the archives month pages."""
+def load_topics_data(source_dir):
+    path = source_dir / "_data" / "topics.json"
+    if not path.is_file():
+        return {"featured": [], "minimum": 3, "meta": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def enabled_topics(posts, data):
+    counts = {}
+    for post in posts:
+        for tag in post["tags"] or []:
+            counts[tag] = counts.get(tag, 0) + 1
+    featured = [t for t in data.get("featured", []) if t]
+    minimum = int(data.get("minimum", 3))
+    enabled = list(featured)
+    for tag, n in counts.items():
+        if n >= minimum and tag not in enabled:
+            enabled.append(tag)
+    return enabled, counts
+
+
+def render_topics(posts, data, footer, site_url):
+    """topics/<slug>.md per enabled tag plus topics.md index.
+    Enabled: featured always, plus tags on >= minimum posts.
+    Optional per-topic title/intro from _data/topics.json."""
+    enabled, counts = enabled_topics(posts, data)
+    meta = data.get("meta", {})
     pages = {}
-    for tag in topic_tags:
+    for tag in enabled:
         tagged = sorted(
             (post for post in posts if tag in (post["tags"] or [])),
             key=lambda p: (p["moment"], p["slug"]), reverse=True)
-        label = topic_label(tag)
+        info = meta.get(tag, {})
+        label = info.get("title") or topic_label(tag)
         parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
                  "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
                  "# %s" % label, ""]
+        if info.get("intro"):
+            parts += [info["intro"], ""]
         for post in tagged:
             display = post["topic"] if post["type"] == "short" \
                 and post["topic"] else post["title"]
@@ -618,6 +649,18 @@ def render_topics(posts, topic_tags, footer, site_url):
         parts.append("")
         parts.append(footer)
         pages["topics/%s.md" % slugify(tag)] = "\n".join(parts) + "\n"
+    ordered = sorted(enabled, key=lambda t: (-counts.get(t, 0), t.lower()))
+    parts = ["---", "title: Topics", "author: %s" % AUTHOR,
+             "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
+             "# Topics", ""]
+    for tag in ordered:
+        info = meta.get(tag, {})
+        label = info.get("title") or topic_label(tag)
+        n = counts.get(tag, 0)
+        parts.append("- [%s](/topics/%s.md) · %d %s" % (
+            label, slugify(tag), n, "post" if n == 1 else "posts"))
+    parts += ["", "---", "", footer]
+    pages["topics.md"] = "\n".join(parts) + "\n"
     return pages
 
 
@@ -745,6 +788,8 @@ def build(source_dir, site_dir, site_url):
     site_url = site_url.rstrip("/")
     footer = load_footer(source_dir, site_url)
     posts = load_posts(source_dir)
+    topics_data = load_topics_data(source_dir)
+    enabled, _counts = enabled_topics(posts, topics_data)
     near = neighbours(posts)
     written = []
 
@@ -752,7 +797,7 @@ def build(source_dir, site_dir, site_url):
         prev_path, next_path = near[post["output"]]
         written.append(write(
             site_dir, post["output"],
-            render_post_page(post, prev_path, next_path, footer, site_url)))
+            render_post_page(post, prev_path, next_path, footer, site_url, enabled)))
 
     written.append(write(site_dir, "index.md", render_home(posts, footer)))
 
@@ -773,7 +818,7 @@ def build(source_dir, site_dir, site_url):
     for rel_path, text in sorted(month_pages.items()):
         written.append(write(site_dir, rel_path, text))
 
-    topic_pages = render_topics(posts, config_topic_pages(source_dir),
+    topic_pages = render_topics(posts, topics_data,
                                 footer, site_url)
     for rel_path, text in sorted(topic_pages.items()):
         written.append(write(site_dir, rel_path, text))
