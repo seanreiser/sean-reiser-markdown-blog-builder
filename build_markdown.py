@@ -339,7 +339,12 @@ def ai_tips_closing_note_markdown(heading_level=2):
     if the referral offer changes.
     """
     return (
-        "%s Support these AI tips\n\n"
+        "%s About this series\n\n"
+        "This article is part of [AI for Dreamers…](/topics/ai-tips.md), "
+        "a series of tips I publish on a regular basis. They're written "
+        "for the dreamers, shapers, singers, and makers, not for the "
+        "technorati or the super technically knowledgeable. If you can "
+        "describe what you want in plain words, these are for you.\n\n"
         "If you decide to try Muse, please consider using my referral "
         "code. Please [join Muse](https://muse.ai/join), then redeem "
         "code **VOJBDI** in Settings within 48 hours of joining. We will "
