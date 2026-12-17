@@ -88,6 +88,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
+import xml.etree.ElementTree as ET
 
 SITE_TITLE = "SeanReiser.com"
 DEFAULT_SITE_URL = "https://seanreiser.com"
@@ -357,7 +358,7 @@ def ai_tips_closing_note_markdown(heading_level=2):
 
 
 def series_nav_markdown(post):
-    """Generic series previous/next navigation, front-matter driven.
+    """Generic series previous/next navigation, outline driven.
 
     Mirrors _includes/series_nav.html; .html URLs become .md twins.
     """
@@ -444,12 +445,6 @@ def load_posts(source_dir):
             "pubDate": format_rfc2822(moment),
             "date_label": date_label(moment),
             "output": output,
-            "series_name": str(fields.get("series_name", "")).strip() or None,
-            "series_url": str(fields.get("series_url", "")).strip() or None,
-            "series_prev_title": str(fields.get("series_prev_title", "")).strip() or None,
-            "series_prev_url": str(fields.get("series_prev_url", "")).strip() or None,
-            "series_next_title": str(fields.get("series_next_title", "")).strip() or None,
-            "series_next_url": str(fields.get("series_next_url", "")).strip() or None,
             "body": rewrite_internal_links(body.strip()) + "\n",
         })
     posts.sort(key=lambda p: (p["moment"], p["slug"]))
@@ -632,6 +627,75 @@ def config_topic_pages(source_dir):
     return []
 
 
+
+def load_series_outline(source_dir, posts):
+    """series.opml: authored series/topic branches, titles, intros,
+    sort behavior, and article reading order. Distinct from the
+    generated BonBon calendar at .well-known/toc.opml. Future-dated
+    entries are skipped until published; an unknown slug fails."""
+    path = source_dir / "series.opml"
+    if not path.is_file():
+        return {}
+    by_slug = {post["slug"]: post for post in posts}
+    known = set()
+    for file in (source_dir / "_posts").glob("*.md"):
+        match = _POST_FILENAME_RE.match(file.name)
+        if match:
+            known.add(match.group(4))
+    branches = {}
+    root = ET.parse(path).getroot()
+    body = root.find("body")
+    if body is None:
+        return branches
+    for node in body.findall("outline"):
+        tag = (node.get("tag") or "").strip()
+        if not tag:
+            continue
+        intro = None
+        branch_posts = []
+        for child in node.findall("outline"):
+            if child.get("type") == "description":
+                intro = (child.get("text") or "").strip() or None
+                continue
+            slug = (child.get("slug") or "").strip()
+            if not slug:
+                continue
+            if slug not in known:
+                raise ValueError(
+                    "series.opml: no post file for slug %r in branch %r"
+                    % (slug, tag))
+            if slug in by_slug:
+                branch_posts.append(by_slug[slug])
+        branches[tag] = {
+            "title": (node.get("text") or "").strip(),
+            "intro": intro,
+            "sort": (node.get("sort") or "").strip(),
+            "url": (node.get("url") or "").strip(),
+            "posts": branch_posts,
+        }
+    return branches
+
+
+def apply_series_navigation(branches):
+    """Derive previous/next from outline order. First branch wins
+    for a post listed in several branches."""
+    for branch in branches.values():
+        posts = branch["posts"]
+        for i, post in enumerate(posts):
+            if post.get("series_name"):
+                continue
+            post["series_name"] = branch["title"]
+            post["series_url"] = branch["url"]
+            if i > 0:
+                prev = posts[i - 1]
+                post["series_prev_title"] = prev["title"]
+                post["series_prev_url"] = "/" + prev["output"][:-3] + ".html"
+            if i < len(posts) - 1:
+                nxt = posts[i + 1]
+                post["series_next_title"] = nxt["title"]
+                post["series_next_url"] = "/" + nxt["output"][:-3] + ".html"
+
+
 def load_topics_data(source_dir):
     path = source_dir / "_data" / "topics.json"
     if not path.is_file():
@@ -653,18 +717,24 @@ def enabled_topics(posts, data):
     return enabled, counts
 
 
-def render_topics(posts, data, footer, site_url):
+def render_topics(posts, data, footer, site_url, branches=None):
     """topics/<slug>.md per enabled tag plus topics.md index.
     Enabled: featured always, plus tags on >= minimum posts.
-    Optional per-topic title/intro from _data/topics.json."""
+    Series branches from series.opml supply title, intro, and
+    reading order; other topics list newest first."""
     enabled, counts = enabled_topics(posts, data)
-    meta = data.get("meta", {})
+    branches = branches or {}
     pages = {}
     for tag in enabled:
-        tagged = sorted(
-            (post for post in posts if tag in (post["tags"] or [])),
-            key=lambda p: (p["moment"], p["slug"]), reverse=True)
-        info = meta.get(tag, {})
+        branch = branches.get(tag)
+        if branch:
+            tagged = branch["posts"]
+            info = {"title": branch["title"], "intro": branch["intro"]}
+        else:
+            tagged = sorted(
+                (post for post in posts if tag in (post["tags"] or [])),
+                key=lambda p: (p["moment"], p["slug"]), reverse=True)
+            info = {}
         label = info.get("title") or topic_label(tag)
         parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
                  "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
@@ -686,7 +756,8 @@ def render_topics(posts, data, footer, site_url):
              "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
              "# Topics", ""]
     for tag in ordered:
-        info = meta.get(tag, {})
+        branch = branches.get(tag)
+        info = {"title": branch["title"]} if branch else {}
         label = info.get("title") or topic_label(tag)
         n = counts.get(tag, 0)
         parts.append("- [%s](/topics/%s.md) · %d %s" % (
@@ -821,6 +892,8 @@ def build(source_dir, site_dir, site_url):
     footer = load_footer(source_dir, site_url)
     posts = load_posts(source_dir)
     topics_data = load_topics_data(source_dir)
+    branches = load_series_outline(source_dir, posts)
+    apply_series_navigation(branches)
     enabled, _counts = enabled_topics(posts, topics_data)
     near = neighbours(posts)
     written = []
@@ -851,7 +924,7 @@ def build(source_dir, site_dir, site_url):
         written.append(write(site_dir, rel_path, text))
 
     topic_pages = render_topics(posts, topics_data,
-                                footer, site_url)
+                                footer, site_url, branches)
     for rel_path, text in sorted(topic_pages.items()):
         written.append(write(site_dir, rel_path, text))
 
