@@ -12,7 +12,7 @@ There are two reasons for doing this with Muse. First, Meta already has years of
 
 ## Start with what you care about
 
-The first thing I asked Muse to do was look at my Facebook groups and saved items and tell me what it thought I was interested in. That may sound like a parlor trick, but it is a useful test. If an assistant is going to recommend articles, podcasts, events, or posts, it ought to be able to explain what picture of you it is working from. More importantly, you ought to get a chance to correct that picture before it hardens into a set of assumptions. Here is a prompt you can use as written:
+The first thing I asked Muse to do was look at my Facebook groups and saved items and tell me what it thought I was interested in. That may sound like a parlor trick, but it is a useful test. If an assistant is going to recommend articles, podcasts, events, or posts, it ought to be able to explain what picture of you it is working from. More importantly, you ought to get a chance to correct that picture before it hardens into a set of assumptions. Here is a [prompt](/2026/12/11/ai-tip-what-is-prompting.html) you can use as written:
 
 > Look at my Facebook groups, saved items, and recent posts. Tell me what you think my main interests are. For each interest, show me the evidence you used. Separate current interests from things that may only be part of my old history. Do not save anything yet. I want to review and correct the list first.
 
