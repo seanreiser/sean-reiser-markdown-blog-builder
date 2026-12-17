@@ -356,8 +356,29 @@ def ai_tips_closing_note_markdown(heading_level=2):
     ) % ("#" * heading_level)
 
 
+def series_nav_markdown(post):
+    """Generic series previous/next navigation, front-matter driven.
+
+    Mirrors _includes/series_nav.html; .html URLs become .md twins.
+    """
+    if not post.get("series_name"):
+        return ""
+    def md(url):
+        return url[:-5] + ".md" if url and url.endswith(".html") else url
+    parts = []
+    if post.get("series_prev_url"):
+        parts.append("[← Previous: %s](%s)" % (post["series_prev_title"], md(post["series_prev_url"])))
+    parts.append("[All %s](%s)" % (post["series_name"], md(post["series_url"])))
+    if post.get("series_next_url"):
+        parts.append("[Next: %s →](%s)" % (post["series_next_title"], md(post["series_next_url"])))
+    return " · ".join(parts) + "\n"
+
+
 def post_body_with_closing_note(post, heading_level=2):
     body = post["body"].rstrip() + "\n"
+    nav = series_nav_markdown(post)
+    if nav:
+        body += "\n" + nav
     if AI_TIPS_TAG in (post["tags"] or []):
         body += "\n" + ai_tips_closing_note_markdown(heading_level)
     return body
@@ -423,6 +444,12 @@ def load_posts(source_dir):
             "pubDate": format_rfc2822(moment),
             "date_label": date_label(moment),
             "output": output,
+            "series_name": str(fields.get("series_name", "")).strip() or None,
+            "series_url": str(fields.get("series_url", "")).strip() or None,
+            "series_prev_title": str(fields.get("series_prev_title", "")).strip() or None,
+            "series_prev_url": str(fields.get("series_prev_url", "")).strip() or None,
+            "series_next_title": str(fields.get("series_next_title", "")).strip() or None,
+            "series_next_url": str(fields.get("series_next_url", "")).strip() or None,
             "body": rewrite_internal_links(body.strip()) + "\n",
         })
     posts.sort(key=lambda p: (p["moment"], p["slug"]))
