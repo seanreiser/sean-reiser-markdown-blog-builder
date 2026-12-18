@@ -507,7 +507,14 @@ def render_home(posts, footer):
                  "[Contact Information](contact.md) | "
                  "[Archives](archives.md)")
     parts.append("")
-    parts.append("Hi, my name is Seán Reiser, and I am a blind technologist.")
+    parts.append("![Seán Reiser, bald with a gray-white beard, wearing "
+                 "brown-tinted glasses and a blue and white striped shirt, "
+                 "in front of a brick wall.](/sean-reiser.jpg)")
+    parts.append("")
+    parts.append("Hi, my name is Seán Reiser, and I am a blind "
+                 "technologist who is passionate about AI, Internet "
+                 "security, and learning to do by ear what I used to do "
+                 "by eye.")
     parts.append("")
     parts.append("I have worked in IT for over thirty-five years, from DOS "
                  "applications to banking systems to more than 150 Drupal "
@@ -525,7 +532,8 @@ def render_home(posts, footer):
     parts.append("The daily writing lives on [the blog](blog.md), newest "
                  "first, notes and articles together. If you want to reach "
                  "me, my [contact information](contact.md) is here, and I "
-                 "do read what comes in. No comment section, by design. "
+                 "do read what comes in. To learn more about me, visit my "
+                 "[About page](about.md). No comment section, by design. "
                  "The conversation happens out in the world, and this is "
                  "the part I control.")
     parts.append("")
