@@ -498,15 +498,51 @@ def render_post_page(post, prev_path, next_path, footer, site_url, enabled=()):
 
 
 def render_home(posts, footer):
-    """index.md: header, menu, Recent posts, full text of the 10
-    newest posts in plain newest-first order (pinned not special),
-    footer at the end."""
-    ordered = sorted(posts, key=lambda p: (p["moment"], p["slug"]),
-                     reverse=True)[:HOME_POST_LIMIT]
+    """index.md: landing page mirroring the HTML homepage overview,
+    doors linked to Markdown twins. blog.md carries the stream."""
     parts = []
     parts.append("# [%s](index.md)" % SITE_TITLE)
     parts.append("")
-    parts.append("[Home](index.md) | [About Seán](about.md) | "
+    parts.append("[Home](index.md) | [Blog](blog.md) | [About Seán](about.md) | "
+                 "[Contact Information](contact.md) | "
+                 "[Archives](archives.md)")
+    parts.append("")
+    parts.append("Hi, my name is Seán Reiser, and I am a blind technologist.")
+    parts.append("")
+    parts.append("I have worked in IT for over thirty-five years, from DOS "
+                 "applications to banking systems to more than 150 Drupal "
+                 "sites for clients from PBS to Pfizer. A couple of years "
+                 "ago a retinal detachment took my sight, and I am figuring "
+                 "out in public what a technologist does next. This site is "
+                 "where that figuring happens. I write about practical AI "
+                 "for people who are not technical, in a series called "
+                 "[AI for Dreamers](/topics/ai-tips.md). I write about "
+                 "[smart glasses](/topics/smart-glasses.md), and what they "
+                 "give back to somebody who cannot see. And I write about "
+                 "[security](/topics/security.md), encryption, and the ways "
+                 "the internet keeps leaving its doors open.")
+    parts.append("")
+    parts.append("The daily writing lives on [the blog](blog.md), newest "
+                 "first, notes and articles together. If you want to reach "
+                 "me, my [contact information](contact.md) is here, and I "
+                 "do read what comes in. No comment section, by design. "
+                 "The conversation happens out in the world, and this is "
+                 "the part I control.")
+    parts.append("")
+    parts.append("---")
+    parts.append("")
+    parts.append(footer)
+    return "\n".join(parts) + "\n"
+
+
+def render_blog(posts, footer):
+    """blog.md: the stream, full text of the 10 newest posts."""
+    ordered = sorted(posts, key=lambda p: (p["moment"], p["slug"]),
+                     reverse=True)[:HOME_POST_LIMIT]
+    parts = []
+    parts.append("# Blog")
+    parts.append("")
+    parts.append("[Home](index.md) | [Blog](blog.md) | [About Seán](about.md) | "
                  "[Contact Information](contact.md) | "
                  "[Archives](archives.md)")
     parts.append("")
@@ -905,6 +941,7 @@ def build(source_dir, site_dir, site_url):
             render_post_page(post, prev_path, next_path, footer, site_url, enabled)))
 
     written.append(write(site_dir, "index.md", render_home(posts, footer)))
+    written.append(write(site_dir, "blog.md", render_blog(posts, footer)))
 
     for filename, title, output_name in STATIC_PAGES:
         source = source_dir / filename
