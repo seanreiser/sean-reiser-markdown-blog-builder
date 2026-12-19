@@ -2,6 +2,42 @@
   "author": "Se\u00e1n Reiser",
   "posts": [
     {
+      "date_label": "January 1, 2027",
+      "output": "2027/01/01/ai-tip-a-resolution-your-ai-can-actually-help-you-keep.md",
+      "pubDate": "Fri, 01 Jan 2027 09:00:00 -0500",
+      "source": "long-2027-01-01-ai-tip-a-resolution-your-ai-can-actually-help-you-keep.md",
+      "tags": [
+        "AI",
+        "AI tips"
+      ],
+      "title": "AI Tip: A Resolution Your AI Can Actually Help You Keep",
+      "type": "long"
+    },
+    {
+      "date_label": "December 30, 2026",
+      "output": "2026/12/30/ai-tip-put-your-ai-on-a-schedule.md",
+      "pubDate": "Wed, 30 Dec 2026 09:00:00 -0500",
+      "source": "long-2026-12-30-ai-tip-put-your-ai-on-a-schedule.md",
+      "tags": [
+        "AI",
+        "AI tips"
+      ],
+      "title": "AI Tip: Put Your AI on a Schedule",
+      "type": "long"
+    },
+    {
+      "date_label": "December 28, 2026",
+      "output": "2026/12/28/ai-tip-say-it-once-as-a-standing-rule.md",
+      "pubDate": "Mon, 28 Dec 2026 09:00:00 -0500",
+      "source": "long-2026-12-28-ai-tip-say-it-once-as-a-standing-rule.md",
+      "tags": [
+        "AI",
+        "AI tips"
+      ],
+      "title": "AI Tip: Say It Once, as a Standing Rule",
+      "type": "long"
+    },
+    {
       "date_label": "July 1, 2026",
       "output": "2026/07/01/smart-glasses-and-ai-make-the-world-accessible.md",
       "pubDate": "Wed, 01 Jul 2026 21:45:00 -0400",
