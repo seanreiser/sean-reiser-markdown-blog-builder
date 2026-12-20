@@ -614,11 +614,14 @@ def render_archives(posts, footer, site_url):
         parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
                  "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", "",
                  "# %s" % label, ""]
+        days = {}
         for post in month_posts:
-            display = post["topic"] if post["type"] == "short" \
-                and post["topic"] else post["title"]
-            parts.append("- [%s](/%s) — %s" % (
-                display, post["output"], post["date_label"]))
+            days.setdefault(post["moment"].day, []).append(post)
+        for day in sorted(days, reverse=True):
+            label_day = datetime(year, month, day).strftime("%A, %B %-d, %Y")
+            parts.append("- [%s](/%04d/%02d/%02d/index.md) — %d %s" % (
+                label_day, year, month, day, len(days[day]),
+                "post" if len(days[day]) == 1 else "posts"))
         parts.append("")
         parts.append("---")
         parts.append("")
@@ -626,6 +629,83 @@ def render_archives(posts, footer, site_url):
         month_pages["archives/%04d-%02d.md" % (year, month)] = \
             "\n".join(parts) + "\n"
     return index_text, month_pages
+
+
+def render_days(posts, footer, site_url, notes):
+    """One YYYY/MM/DD/index.md per day with posts, oldest first,
+    prev/next skipping empty days, optional subhead and day note."""
+    days = {}
+    for post in posts:
+        key = (post["moment"].year, post["moment"].month, post["moment"].day)
+        days.setdefault(key, []).append(post)
+    keys = sorted(days)
+    pages = {}
+    for i, (year, month, day) in enumerate(keys):
+        label = datetime(year, month, day).strftime("%A, %B %-d, %Y")
+        parts = ["---", "title: %s" % label, "author: %s" % AUTHOR,
+                 "image: %s%s" % (site_url, SITE_IMAGE_PATH), "---", ""]
+        nav = []
+        if i > 0:
+            py, pm, pd = keys[i - 1]
+            nav.append("[Previous day, %s](/%04d/%02d/%02d/index.md)" % (
+                datetime(py, pm, pd).strftime("%A, %B %-d, %Y"), py, pm, pd))
+        if i < len(keys) - 1:
+            ny, nm, nd = keys[i + 1]
+            nav.append("[Next day, %s](/%04d/%02d/%02d/index.md)" % (
+                datetime(ny, nm, nd).strftime("%A, %B %-d, %Y"), ny, nm, nd))
+        if nav:
+            parts.append(" | ".join(nav))
+            parts.append("")
+        parts.append("# %s" % label)
+        entry = notes.get("%04d-%02d-%02d" % (year, month, day), {})
+        if entry.get("subhead"):
+            parts.append("")
+            parts.append("*%s*" % entry["subhead"])
+        if entry.get("note"):
+            parts.append("")
+            parts.append(entry["note"])
+        for post in sorted(days[(year, month, day)],
+                           key=lambda p: (p["moment"], p["slug"])):
+            parts.append("")
+            if post["type"] == "long":
+                parts.append("## %s" % post["title"])
+                parts.append("")
+                body = post_body_with_closing_note(post, heading_level=3).rstrip()
+                first = body.split("\n\n")[0]
+                parts.append(first)
+                parts.append("")
+                parts.append("[Continue reading](/%s)" % post["output"])
+            else:
+                parts.append("## %s" % post["date_label"])
+                parts.append("")
+                parts.append(post_body_with_closing_note(
+                    post, heading_level=3).rstrip())
+            parts.append("")
+            parts.append("---")
+        parts.append("")
+        parts.append(footer)
+        pages["%04d/%02d/%02d/index.md" % (year, month, day)] = \
+            "\n".join(parts) + "\n"
+    return pages
+
+
+def load_day_notes(source_dir):
+    """Parse _data/day_notes.yml (simple date -> subhead/note map)."""
+    path = source_dir / "_data" / "day_notes.yml"
+    notes = {}
+    if not path.is_file():
+        return notes
+    current = None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line.startswith(" "):
+            current = line.split(":")[0].strip().strip('"').strip("'")
+            notes[current] = {}
+        elif current and ":" in line:
+            key, _, value = line.strip().partition(":")
+            notes[current][key.strip()] = value.strip().strip('"').strip("'")
+    return notes
 
 
 def slugify(tag):
@@ -964,6 +1044,9 @@ def build(source_dir, site_dir, site_url):
                              render_static(title, body, footer, site_url)))
 
     index_text, month_pages = render_archives(posts, footer, site_url)
+    day_pages = render_days(posts, footer, site_url, load_day_notes(source_dir))
+    for rel_path, text in sorted(day_pages.items()):
+        written.append(write(site_dir, rel_path, text))
     written.append(write(site_dir, "archives.md", index_text))
     for rel_path, text in sorted(month_pages.items()):
         written.append(write(site_dir, rel_path, text))

@@ -1,0 +1,5 @@
+# Optional per-day subhead and note, keyed by date.
+# Example:
+# "2026-12-25":
+#   subhead: "Merry Christmas"
+#   note: "A quiet day."
