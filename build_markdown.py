@@ -653,10 +653,10 @@ def render_days(posts, footer, site_url, notes):
             ny, nm, nd = keys[i + 1]
             nav.append("[Next day, %s](/%04d/%02d/%02d/index.md)" % (
                 datetime(ny, nm, nd).strftime("%A, %B %-d, %Y"), ny, nm, nd))
-        if nav:
-            parts.append(" | ".join(nav))
-            parts.append("")
         parts.append("# %s" % label)
+        if nav:
+            parts.append("")
+            parts.append(" | ".join(nav))
         entry = notes.get("%04d-%02d-%02d" % (year, month, day), {})
         if entry.get("subhead"):
             parts.append("")
