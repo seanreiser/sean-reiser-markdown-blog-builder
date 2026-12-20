@@ -543,7 +543,7 @@ def render_home(posts, footer):
     return "\n".join(parts) + "\n"
 
 
-def render_blog(posts, footer):
+def render_blog(posts, footer, notes=None):
     """blog.md: the stream, full text of the 10 newest posts."""
     ordered = sorted(posts, key=lambda p: (p["moment"], p["slug"]),
                      reverse=True)[:HOME_POST_LIMIT]
@@ -554,18 +554,30 @@ def render_blog(posts, footer):
                  "[Contact Information](contact.md) | "
                  "[Archives](archives.md)")
     parts.append("")
-    parts.append("## Recent posts")
+    parts.append("## Latest posts")
+    notes = notes or {}
+    current_day = None
     for post in ordered:
+        day_key = post["moment"].strftime("%Y-%m-%d")
+        if day_key != current_day:
+            current_day = day_key
+            m = post["moment"]
+            parts.append("")
+            parts.append("## [%s](/%04d/%02d/%02d/index.md)" % (
+                m.strftime("%A, %B %-d, %Y"), m.year, m.month, m.day))
+            entry = notes.get(day_key, {})
+            if entry.get("subhead"):
+                parts.append("")
+                parts.append("*%s*" % entry["subhead"])
+            if entry.get("note"):
+                parts.append("")
+                parts.append(entry["note"])
         parts.append("")
         if post["type"] == "long":
-            parts.append("## %s" % post["title"])
-            parts.append("")
+            parts.append("### %s" % post["title"])
             if post.get("subtitle"):
-                parts.append("*%s*" % post["subtitle"])
                 parts.append("")
-            parts.append(post["date_label"])
-        else:
-            parts.append("## %s" % post["date_label"])
+                parts.append("*%s*" % post["subtitle"])
         parts.append("")
         parts.append(post_body_with_closing_note(
             post, heading_level=3).rstrip())
@@ -654,9 +666,6 @@ def render_days(posts, footer, site_url, notes):
             nav.append("[Next day, %s](/%04d/%02d/%02d/index.md)" % (
                 datetime(ny, nm, nd).strftime("%A, %B %-d, %Y"), ny, nm, nd))
         parts.append("# %s" % label)
-        if nav:
-            parts.append("")
-            parts.append(" | ".join(nav))
         entry = notes.get("%04d-%02d-%02d" % (year, month, day), {})
         if entry.get("subhead"):
             parts.append("")
@@ -682,6 +691,9 @@ def render_days(posts, footer, site_url, notes):
                     post, heading_level=3).rstrip())
             parts.append("")
             parts.append("---")
+        nav_all = nav[:1] + ["[Latest posts](/blog.md)"] + nav[1:]
+        parts.append("")
+        parts.append(" | ".join(nav_all))
         parts.append("")
         parts.append(footer)
         pages["%04d/%02d/%02d/index.md" % (year, month, day)] = \
@@ -1029,7 +1041,7 @@ def build(source_dir, site_dir, site_url):
             render_post_page(post, prev_path, next_path, footer, site_url, enabled)))
 
     written.append(write(site_dir, "index.md", render_home(posts, footer)))
-    written.append(write(site_dir, "blog.md", render_blog(posts, footer)))
+    written.append(write(site_dir, "blog.md", render_blog(posts, footer, load_day_notes(source_dir))))
 
     for filename, title, output_name in STATIC_PAGES:
         source = source_dir / filename
