@@ -2,6 +2,31 @@
   "author": "Seán Reiser",
   "posts": [
     {
+      "date_label": "January 6, 2027",
+      "output": "2027/01/06/ai-tip-what-is-a-connector.md",
+      "pubDate": "Wed, 06 Jan 2027 09:00:00 -0500",
+      "source": "long-2027-01-06-ai-tip-what-is-a-connector.md",
+      "tags": [
+        "AI",
+        "AI tips"
+      ],
+      "title": "AI Tip: What Is a Connector?",
+      "type": "long"
+    },
+    {
+      "date_label": "January 8, 2027",
+      "output": "2027/01/08/ai-tip-ask-your-ai-for-a-podcast.md",
+      "pubDate": "Fri, 08 Jan 2027 09:00:00 -0500",
+      "source": "long-2027-01-08-ai-tip-ask-your-ai-for-a-podcast.md",
+      "tags": [
+        "AI",
+        "AI tips",
+        "podcasts"
+      ],
+      "title": "AI Tip: Ask Your AI for a Podcast",
+      "type": "long"
+    },
+    {
       "date_label": "January 4, 2027",
       "output": "2027/01/04/ai-tip-check-what-your-ai-is-sharing-about-you.md",
       "pubDate": "Mon, 04 Jan 2027 09:00:00 -0500",
