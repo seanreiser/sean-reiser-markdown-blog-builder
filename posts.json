@@ -1,6 +1,19 @@
 {
-  "author": "Se\u00e1n Reiser",
+  "author": "Seán Reiser",
   "posts": [
+    {
+      "date_label": "January 4, 2027",
+      "output": "2027/01/04/ai-tip-check-what-your-ai-is-sharing-about-you.md",
+      "pubDate": "Mon, 04 Jan 2027 09:00:00 -0500",
+      "source": "long-2027-01-04-ai-tip-check-what-your-ai-is-sharing-about-you.md",
+      "tags": [
+        "AI",
+        "AI tips",
+        "privacy"
+      ],
+      "title": "AI Tip: Check What Your AI Is Sharing About You",
+      "type": "long"
+    },
     {
       "date_label": "January 1, 2027",
       "output": "2027/01/01/ai-tip-a-resolution-your-ai-can-actually-help-you-keep.md",
@@ -48,7 +61,7 @@
         "AI",
         "blindness"
       ],
-      "title": "Short post \u2014 July 1, 2026: Smart glasses and AI make the world accessible",
+      "title": "Short post — July 1, 2026: Smart glasses and AI make the world accessible",
       "topic": "Smart glasses and AI make the world accessible",
       "type": "short"
     },
@@ -85,7 +98,7 @@
       "tags": [
         "security"
       ],
-      "title": "Short post \u2014 November 19, 2026: Who needs AI exploits when we can just find the passwords on a sticky note?",
+      "title": "Short post — November 19, 2026: Who needs AI exploits when we can just find the passwords on a sticky note?",
       "topic": "Who needs AI exploits when we can just find the passwords on a sticky note?",
       "type": "short"
     },
@@ -99,7 +112,7 @@
         "accessibility",
         "blindness"
       ],
-      "title": "Short post \u2014 November 20, 2026: Put the tweet text in the description",
+      "title": "Short post — November 20, 2026: Put the tweet text in the description",
       "topic": "Put the tweet text in the description",
       "type": "short"
     },
@@ -113,7 +126,7 @@
         "history",
         "science"
       ],
-      "title": "Short post \u2014 November 29, 2026: GPT-6.2 Astra solves a historical mystery",
+      "title": "Short post — November 29, 2026: GPT-6.2 Astra solves a historical mystery",
       "topic": "GPT-6.2 Astra solves a historical mystery",
       "type": "short"
     },
@@ -141,7 +154,7 @@
         "AI",
         "security"
       ],
-      "title": "Short post \u2014 December 3, 2026: Stupidity can outdo AI any day",
+      "title": "Short post — December 3, 2026: Stupidity can outdo AI any day",
       "topic": "Stupidity can outdo AI any day",
       "type": "short"
     },
@@ -156,7 +169,7 @@
         "life",
         "accessibility"
       ],
-      "title": "Short post \u2014 December 3, 2026: I wonder what people are thinking",
+      "title": "Short post — December 3, 2026: I wonder what people are thinking",
       "topic": "I wonder what people are thinking",
       "type": "short"
     },
@@ -170,7 +183,7 @@
         "security",
         "data breach"
       ],
-      "title": "Short post \u2014 December 3, 2026: DoorDash breach",
+      "title": "Short post — December 3, 2026: DoorDash breach",
       "topic": "DoorDash breach",
       "type": "short"
     },
@@ -184,7 +197,7 @@
         "encryption",
         "security"
       ],
-      "title": "Short post \u2014 December 5, 2026: Crypto weaknesses",
+      "title": "Short post — December 5, 2026: Crypto weaknesses",
       "topic": "Crypto weaknesses",
       "type": "short"
     },
@@ -215,7 +228,7 @@
         "security",
         "open source"
       ],
-      "title": "Short post \u2014 December 8, 2026: Anthropic blocks cryptanalysis",
+      "title": "Short post — December 8, 2026: Anthropic blocks cryptanalysis",
       "topic": "Anthropic blocks cryptanalysis",
       "type": "short"
     },
@@ -229,7 +242,7 @@
         "astronomy",
         "science"
       ],
-      "title": "Short post \u2014 December 9, 2026: Dwarf planet",
+      "title": "Short post — December 9, 2026: Dwarf planet",
       "topic": "Dwarf planet",
       "type": "short"
     },
@@ -244,7 +257,7 @@
         "open source",
         "Congress"
       ],
-      "title": "Short post \u2014 December 9, 2026: AI limits",
+      "title": "Short post — December 9, 2026: AI limits",
       "topic": "AI limits",
       "type": "short"
     },
@@ -259,7 +272,7 @@
         "blindness",
         "AI"
       ],
-      "title": "Short post \u2014 December 9, 2026: HumanWare on AI smart glasses and vision loss",
+      "title": "Short post — December 9, 2026: HumanWare on AI smart glasses and vision loss",
       "topic": "HumanWare on AI smart glasses and vision loss",
       "type": "short"
     },
@@ -273,7 +286,7 @@
         "security",
         "government"
       ],
-      "title": "Short post \u2014 December 10, 2026: Unemployment systems under attack",
+      "title": "Short post — December 10, 2026: Unemployment systems under attack",
       "topic": "Unemployment systems under attack",
       "type": "short"
     },
@@ -286,7 +299,7 @@
         "AI",
         "security"
       ],
-      "title": "Short post \u2014 December 10, 2026: Character.ai wants to sell your chats",
+      "title": "Short post — December 10, 2026: Character.ai wants to sell your chats",
       "topic": "Character.ai wants to sell your chats",
       "type": "short"
     },
@@ -299,7 +312,7 @@
         "AI",
         "accessibility"
       ],
-      "title": "Short post \u2014 December 10, 2026: Sans AI",
+      "title": "Short post — December 10, 2026: Sans AI",
       "topic": "Sans AI",
       "type": "short"
     },
@@ -331,7 +344,7 @@
         "security",
         "open source"
       ],
-      "title": "Short post \u2014 December 11, 2026: Cryptography researchers push back",
+      "title": "Short post — December 11, 2026: Cryptography researchers push back",
       "topic": "Cryptography researchers push back",
       "type": "short"
     },
@@ -346,7 +359,7 @@
         "security",
         "encryption"
       ],
-      "title": "Short post \u2014 December 12, 2026: Fight AI with AI",
+      "title": "Short post — December 12, 2026: Fight AI with AI",
       "topic": "Fight AI with AI",
       "type": "short"
     },
@@ -387,7 +400,7 @@
         "encryption",
         "security"
       ],
-      "title": "Short post \u2014 December 12, 2026: Elite hackers and unreleased AI models",
+      "title": "Short post — December 12, 2026: Elite hackers and unreleased AI models",
       "topic": "Elite hackers and unreleased AI models",
       "type": "short"
     },
@@ -503,7 +516,7 @@
         "OpenAI",
         "voice control"
       ],
-      "title": "Short post \u2014 December 14, 2026: OpenAI Skydive and accessibility",
+      "title": "Short post — December 14, 2026: OpenAI Skydive and accessibility",
       "topic": "OpenAI Skydive and accessibility",
       "type": "short"
     },
@@ -519,7 +532,7 @@
         "New York",
         "critical infrastructure"
       ],
-      "title": "Short post \u2014 December 15, 2026: New York orders utilities to speed up encryption upgrades",
+      "title": "Short post — December 15, 2026: New York orders utilities to speed up encryption upgrades",
       "topic": "New York orders utilities to speed up encryption upgrades",
       "type": "short"
     },
@@ -532,7 +545,7 @@
         "AI",
         "blogging"
       ],
-      "title": "Short post \u2014 December 15, 2026: Kept Honest",
+      "title": "Short post — December 15, 2026: Kept Honest",
       "topic": "Kept Honest",
       "type": "short"
     },
@@ -545,7 +558,7 @@
         "AI",
         "OpenAI"
       ],
-      "title": "Short post \u2014 December 15, 2026: Delegation becomes dependence",
+      "title": "Short post — December 15, 2026: Delegation becomes dependence",
       "topic": "Delegation becomes dependence",
       "type": "short"
     },
@@ -627,6 +640,6 @@
       "type": "short"
     }
   ],
-  "site_title": "iSE\u00c1NREISER",
+  "site_title": "iSEÁNREISER",
   "site_url": "https://seanreiser.com"
 }

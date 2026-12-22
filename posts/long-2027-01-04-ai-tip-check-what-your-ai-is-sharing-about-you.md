@@ -1,0 +1,20 @@
+---
+title: "AI Tip: Check What Your AI Is Sharing About You"
+date: 2027-01-04 09:00:00 -0500
+type: long
+tags: [AI, AI tips, privacy]
+description: "Meta's Interests connector shares a summary of your conversations with Facebook and Instagram. Read it, prune it, or disconnect it, but decide on purpose."
+---
+On December 18, Meta announced a connector for Muse called Interests, and I wrote about it the same week in [What You Tell Your AI Agent Can Now Feed Your Ads](https://seanreiser.com/2026/12/21/what-you-tell-your-ai-agent-can-now-feed-your-ads.html). The short version is this. Muse builds a summary of your interests and shopping preferences out of what you say in conversation, and that summary, not the conversations themselves, is shared with the other profiles in your Meta account, Facebook and Instagram included. Meta's own example is that asking Muse about hiking could bring hiking gear ads and more trail videos on Instagram. Meta says highly personal topics are left out of the summary, naming religious beliefs and sexual orientation among them. Whether that trade sounds fair or sounds like a line being crossed, it is a setting you should look at with your own eyes rather than discover later.
+
+The part that needs your attention is who starts with it on. If you already use Muse, Interests is opt-in, and nothing is shared unless you say yes. If you are new to Muse and your Meta account already holds a Facebook or Instagram profile, the connector starts switched on, and the burden of noticing falls on you. Two more details matter before you decide. The summary can draw on conversations you had before the connector was ever turned on, so switching it on reaches backwards, not just forwards. And switching it off stops new information from being shared, but Meta may keep using what it already received. That makes this a decision to make early, while there is still little or nothing on the other side of the line.
+
+The good news is that Meta is not using any of this for ad personalization before March 31, 2027, and the summary is yours to read in the meantime. It lives in Settings, under the Interests connector, where you can read every entry, ask Muse to edit or remove one, set rules about what may be shared, or disconnect the connector entirely. Start by asking your agent to show you what is there, in a [labeled list](https://seanreiser.com/2026/12/16/ai-tip-make-your-ai-label-its-lists.html), so you can point at entries one at a time.
+
+> Show me the summary in my Interests connector as a labeled list, Item 1, Item 2, and so on. Tell me whether the connector is on or off, and do not change anything until I say so.
+
+Then go through the list the way you would go through a closet. Some entries will be right and harmless, the Yankees, a kind of music, a hobby you talk about in public anyway. Some may be wrong, built from one question you asked once for somebody else. Some may be right and still none of an advertiser's business, a health condition you were researching, a purchase you are saving for, a problem at work. Remove the wrong ones and the private ones, and if the whole idea of the summary bothers you, disconnect the connector and be done with it. Declining is a complete answer. Nobody has to justify keeping their conversations to themselves.
+
+> Remove Item 3 and Item 5 from my Interests summary, and add a standing rule that nothing about my health or my finances is ever shared there. Show me the list again when you are done so I can check your work.
+
+I am bullish on these agents, and I use mine for more every month, which is exactly why I read settings like this one instead of waving them through. The privacy tip in this series was about what you tell your AI. This one is about what your AI tells everybody else, and the habit is the same in both directions: know what is moving, decide on purpose, and check again now and then, because settings have a way of changing while you are not looking. Five minutes in Settings today is cheaper than wondering in April why your feed suddenly knows so much about you.
