@@ -5,7 +5,7 @@
   </head>
   <body>
     <outline text="AI for Dreamers…" tag="AI tips" sort="reading" url="/topics/ai-tips.html">
-      <outline text="In Babylon 5, the technomage Elric says, “We are dreamers, shapers, singers, and makers.” This page is for them. A few times a week I post a small, practical way to put an AI to work, the kind of thing I use myself: finding events, checking a suspicious message, getting through a web form. No technical background needed. If you can describe what you want in plain words, you can do this." type="description"/>
+      <outline text="In Babylon 5, the technomage Elric says, “We are dreamers, shapers, singers, and makers.” This page is for anyone who recognizes themselves in that list. A few times a week I post a small, practical way to put an AI to work, the kind of thing I use myself: finding events, checking a suspicious message, getting through a web form. No technical background needed. If you can describe what you want in plain words, you can do this." type="description"/>
       <outline text="AI Tip: What Is AI, and What Is a Chat?" slug="ai-tip-what-is-ai-and-what-is-a-chat"/>
       <outline text="AI Tip: What Is an Agent?" slug="ai-tip-what-is-an-agent"/>
       <outline text="AI Tip: What Is Prompting?" slug="ai-tip-what-is-prompting"/>
