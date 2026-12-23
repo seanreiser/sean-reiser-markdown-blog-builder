@@ -8,6 +8,6 @@ Meta has introduced something called Interests, a connector that lets Muse, its 
 
 Bruce Schneier's take is the honest one. The controls will be hard to find, and the defaults will change. An agent you talk to all day knows more about you than any app you have ever used, and now that knowledge has a door into the ad system. Check the setting before it checks you.
 
-Over the next couple of weeks I will be sharing a couple of AI tips about keeping yourself secure from exactly this, starting with what not to tell your AI in the first place.
+Over the next couple of weeks I will be sharing a couple of AI tips about keeping yourself secure from exactly this, starting with [what not to tell your AI](/2026/12/23/ai-tip-what-not-to-tell-your-ai.html) in the first place.
 
 https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html
