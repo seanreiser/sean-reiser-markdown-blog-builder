@@ -116,6 +116,7 @@ AI_TIPS_CLOSING_NOTE_HTML = (
 # filename is the same as the source filename, in --site-dir.
 STATIC_PAGES = [
     ("about.md", "About Seán", "about.md"),
+    ("now.md", "Now", "now.md"),
     ("contact.md", "Contact Information", "contact.md"),
     ("ai-disclosure.md", "AI disclosure", "ai-disclosure.md"),
     ("accessibility.md", "Accessibility", "accessibility.md"),
@@ -503,7 +504,8 @@ def render_home(posts, footer):
     parts = []
     parts.append("# [%s](index.md)" % SITE_TITLE)
     parts.append("")
-    parts.append("[Home](index.md) | [Blog](blog.md) | [About Seán](about.md) | "
+    parts.append("[Home](index.md) | [Blog](blog.md) | [Now](now.md) | "
+                 "[About Seán](about.md) | "
                  "[Contact Information](contact.md) | "
                  "[Archives](archives.md)")
     parts.append("")
@@ -533,7 +535,9 @@ def render_home(posts, footer):
                  "first, notes and articles together. If you want to reach "
                  "me, my [contact information](contact.md) is here, and I "
                  "do read what comes in. To learn more about me, visit my "
-                 "[About page](about.md). No comment section, by design. "
+                 "[About page](about.md). To see what I am focused on "
+                 "right now, visit my [Now page](now.md). No comment "
+                 "section, by design. "
                  "The conversation happens out in the world, and this is "
                  "the part I control.")
     parts.append("")
@@ -550,7 +554,8 @@ def render_blog(posts, footer, notes=None):
     parts = []
     parts.append("# Blog")
     parts.append("")
-    parts.append("[Home](index.md) | [Blog](blog.md) | [About Seán](about.md) | "
+    parts.append("[Home](index.md) | [Blog](blog.md) | [Now](now.md) | "
+                 "[About Seán](about.md) | "
                  "[Contact Information](contact.md) | "
                  "[Archives](archives.md)")
     parts.append("")
@@ -586,6 +591,42 @@ def render_blog(posts, footer, notes=None):
     parts.append("")
     parts.append(footer)
     return "\n".join(parts) + "\n"
+
+
+def now_page_markdown(body):
+    """now.md twin: the Jekyll source carries the floated photo and
+    the Font Awesome icon list as HTML. The Markdown version keeps
+    the same text and links with no icons: photo as a Markdown
+    image, bullets as a plain list, podcast sub-list nested."""
+    def img(match):
+        return "![%s](%s)" % (match.group(2), match.group(1))
+    body = re.sub(r'<img[^>]*src="([^"]+)"[^>]*alt="([^"]*)"[^>]*>',
+                  img, body)
+    body = re.sub(r'<span class="fa-li">.*?</span>', "", body,
+                  flags=re.DOTALL)
+    body = re.sub(r'<a href="([^"]+)">([^<]+)</a>', r"[\2](\1)", body)
+    lines = []
+    in_sub = False
+    for raw in body.splitlines():
+        line = raw.strip()
+        if 'class="now-podcasts"' in line:
+            in_sub = True
+            continue
+        if line in ('<ul class="fa-ul now-list">', "</ul>"):
+            if line == "</ul>" and in_sub:
+                in_sub = False
+            continue
+        if line.startswith("<li>"):
+            text = re.sub(r"</?li>", "", line).strip()
+            if text:
+                lines.append(("  - " if in_sub else "- ") + text)
+            continue
+        if line == "</li>":
+            continue
+        lines.append(raw.rstrip())
+    text = "\n".join(lines)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip() + "\n"
 
 
 def render_static(title, body, footer, site_url):
@@ -1051,6 +1092,8 @@ def build(source_dir, site_dir, site_url):
             continue
         _fields, body = split_front_matter(
             source.read_text(encoding="utf-8"), filename)
+        if filename == "now.md":
+            body = now_page_markdown(body.strip())
         body = rewrite_internal_links(body.strip()) + "\n"
         written.append(write(site_dir, output_name,
                              render_static(title, body, footer, site_url)))
