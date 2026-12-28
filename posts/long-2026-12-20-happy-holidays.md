@@ -3,8 +3,6 @@ title: "Happy Holidays"
 date: 2026-12-20 09:00:00 -0500
 type: long
 tags: [holidays, Christmas, New York]
-pinned: true
-pinned_until: 2027-01-06
 description: "As a New Yorker I have been wished the following at some point or another:"
 ---
 As a New Yorker I have been wished the following at some point or another:
