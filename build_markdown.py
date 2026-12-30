@@ -120,6 +120,7 @@ STATIC_PAGES = [
     ("contact.md", "Contact Information", "contact.md"),
     ("ai-disclosure.md", "AI disclosure", "ai-disclosure.md"),
     ("accessibility.md", "Accessibility", "accessibility.md"),
+    ("privacy.md", "Privacy Policy, Such As It Is", "privacy.md"),
     ("404.html", "Page not found", "404.md"),
 ]
 

@@ -4,7 +4,9 @@
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:sean@seanreiser.com)
 
-[SR:orac](ai-disclosure.md) - AI disclaimer
+[SR:orac - AI disclaimer](ai-disclosure.md)
+
+[Accessibility](accessibility.md) | [Privacy and Terms](privacy.md)
 
 seanreiser.com · © 1969–2026 Seán Reiser
 
