@@ -714,8 +714,31 @@ def render_days(posts, footer, site_url, notes):
         if entry.get("note"):
             parts.append("")
             parts.append(entry["note"])
-        for post in sorted(days[(year, month, day)],
-                           key=lambda p: (p["moment"], p["slug"])):
+        day_posts = sorted(days[(year, month, day)],
+                           key=lambda p: (p["moment"], p["slug"]))
+        # Pinned post rides the most recent day page only (Dec 30, 2026),
+        # labeled in words, and leaves that day's list so it never doubles.
+        if i == len(keys) - 1:
+            today = datetime.now().date()
+            pinned = [q for q in posts if q.get("pinned") and
+                      (not q.get("pinned_until") or
+                       str(q["pinned_until"])[:10] >= today.isoformat())]
+            for post in pinned:
+                parts.append("")
+                parts.append("Pinned post: %s, %s." % (post["title"], post["date_label"]))
+                parts.append("")
+                if post["type"] == "long":
+                    body = post_body_with_closing_note(post, heading_level=3).rstrip()
+                    parts.append(body.split("\n\n")[0])
+                    parts.append("")
+                    parts.append("[Continue reading](/%s)" % post["output"])
+                else:
+                    parts.append(post_body_with_closing_note(
+                        post, heading_level=3).rstrip())
+                parts.append("")
+                parts.append("---")
+            day_posts = [q for q in day_posts if q not in pinned]
+        for post in day_posts:
             parts.append("")
             if post["type"] == "long":
                 parts.append("## %s" % post["title"])
