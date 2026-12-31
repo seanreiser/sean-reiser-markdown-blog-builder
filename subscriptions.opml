@@ -39,6 +39,9 @@
     <outline type="rss" text="Google News Top Stories" title="Google News Top Stories" xmlUrl="http://news.google.com/?output=rss" category="News" />
     <outline type="rss" text="TorrentFreak" title="TorrentFreak" xmlUrl="http://feeds.feedburner.com/Torrentfreak" category="News" />
     <outline type="rss" text="Scripting News" title="Scripting News" xmlUrl="http://scripting.com/rss.xml" category="Personal Blogs" />
+    <outline type="rss" text="Pluralistic" title="Pluralistic" xmlUrl="https://pluralistic.net/feed/" category="Personal Blogs" />
+    <outline type="rss" text="Doc Searls Weblog" title="Doc Searls Weblog" xmlUrl="https://doc.searls.com/feed/" category="Personal Blogs" />
+    <outline type="rss" text="Interconnected" title="Interconnected" xmlUrl="https://interconnected.org/home/feed" category="Personal Blogs" />
     <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="http://feeds.arstechnica.com/arstechnica/index/" category="Tech News" />
     <outline type="rss" text="Engadget" title="Engadget" xmlUrl="https://www.engadget.com/rss-full.xml" category="Tech News" />
     <outline type="rss" text="Google Online Security Blog" title="Google Online Security Blog" xmlUrl="http://feeds.feedburner.com/GoogleOnlineSecurityBlog" category="Tech News" />
@@ -99,6 +102,7 @@
     <outline type="rss" text="Wired" title="Wired" xmlUrl="https://www.wired.com/feed/rss" category="Tech News" />
     <outline type="rss" text="Stratechery" title="Stratechery" xmlUrl="https://stratechery.com/feed/" category="Tech News" />
     <outline type="rss" text="Exponential View" title="Exponential View" xmlUrl="https://www.exponentialview.co/feed" category="Tech News" />
+    <outline type="rss" text="404 Media" title="404 Media" xmlUrl="https://www.404media.co/rss/" category="Tech News" />
     <outline type="rss" text="Doctor Who TV" title="Doctor Who TV" xmlUrl="https://www.doctorwhotv.co.uk/feed" category="Sci-Fi" />
     <outline type="rss" text="TrekMovie" title="TrekMovie" xmlUrl="http://trekmovie.com/feed/" category="Sci-Fi" />
     <outline type="rss" text="Reactor" title="Reactor" xmlUrl="https://reactormag.com/feed/" category="Sci-Fi" />
@@ -128,6 +132,7 @@
     <outline type="rss" text="The Intercept" title="The Intercept" xmlUrl="https://theintercept.com/feed/" category="News" />
     <outline type="rss" text="The Mountain Eagle" title="The Mountain Eagle" xmlUrl="https://mountaineagle.net/articles/feed/" category="News" />
     <outline type="rss" text="The American Conservative" title="The American Conservative" xmlUrl="https://www.theamericanconservative.com/feed/" category="News" />
+    <outline type="rss" text="Letters from an American" title="Letters from an American" xmlUrl="https://heathercoxrichardson.substack.com/feed" category="News" />
     <outline type="rss" text="Simon Willison" title="Simon Willison" xmlUrl="https://simonwillison.net/atom/everything/" category="AI" />
     <outline type="rss" text="One Useful Thing" title="One Useful Thing" xmlUrl="https://www.oneusefulthing.org/feed" category="AI" />
     <outline type="rss" text="Zapier Blog" title="Zapier Blog" xmlUrl="https://zapier.com/blog/feeds/latest/" category="AI" />
@@ -150,6 +155,7 @@
     <outline type="rss" text="Import AI" title="Import AI" xmlUrl="https://importai.substack.com/feed" category="AI" />
     <outline type="rss" text="AI as Normal Technology" title="AI as Normal Technology" xmlUrl="https://www.normaltech.ai/feed" category="AI" />
     <outline type="rss" text="OpenAI News" title="OpenAI News" xmlUrl="https://openai.com/news/rss.xml" category="AI" />
+    <outline type="rss" text="Where's Your Ed At" title="Where's Your Ed At" xmlUrl="https://www.wheresyoured.at/rss/" category="AI" />
     <outline type="rss" text="Reasons to be Cheerful" title="Reasons to be Cheerful" xmlUrl="https://reasonstobecheerful.world/feed/" category="Positive News" />
     <outline type="rss" text="The Optimist Daily" title="The Optimist Daily" xmlUrl="https://www.optimistdaily.com/feed/" category="Positive News" />
     <outline type="rss" text="Upworthy" title="Upworthy" xmlUrl="https://www.upworthy.com/feed/" category="Positive News" />
