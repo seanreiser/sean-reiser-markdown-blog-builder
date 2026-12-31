@@ -27,6 +27,9 @@
     <outline type="rss" text="Deque Blog" title="Deque Blog" xmlUrl="https://www.deque.com/feed/" category="Blind Tech" />
     <outline type="rss" text="Blind Abilities" title="Blind Abilities" xmlUrl="https://blindabilities.libsyn.com/rss" category="Blind Tech" />
     <outline type="rss" text="Accessibility Weekly" title="Accessibility Weekly" xmlUrl="https://a11yweekly.com/feed/" category="Blind Tech" />
+    <outline type="rss" text="Adrian Roselli" title="Adrian Roselli" xmlUrl="https://adrianroselli.com/feed" category="Blind Tech" />
+    <outline type="rss" text="Knowbility Blog" title="Knowbility Blog" xmlUrl="https://knowbility.org/feed/" category="Blind Tech" />
+    <outline type="rss" text="tempertemper" title="tempertemper" xmlUrl="https://tempertemper.net/blog/rss" category="Blind Tech" />
     <outline type="rss" text="Drupal.org" title="Drupal.org" xmlUrl="https://www.drupal.org/node/feed" category="Drupal" />
     <outline type="rss" text="Drupal Planet" title="Drupal Planet" xmlUrl="https://www.drupal.org/planet/rss.xml" category="Drupal" />
     <outline type="rss" text="Blaze Media" title="Blaze Media" xmlUrl="https://www.theblaze.com/stories/feed" category="News" />
@@ -56,6 +59,10 @@
     <outline type="rss" text="The Record" title="The Record" xmlUrl="https://therecord.media/feed" category="Tech Security" />
     <outline type="rss" text="Malwarebytes Labs" title="Malwarebytes Labs" xmlUrl="https://www.malwarebytes.com/blog/feed/" category="Tech Security" />
     <outline type="rss" text="CISA" title="CISA" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="Tech Security" />
+    <outline type="rss" text="Troy Hunt" title="Troy Hunt" xmlUrl="https://www.troyhunt.com/rss/" category="Tech Security" />
+    <outline type="rss" text="Graham Cluley" title="Graham Cluley" xmlUrl="https://grahamcluley.com/feed/" category="Tech Security" />
+    <outline type="rss" text="SANS Internet Storm Center" title="SANS Internet Storm Center" xmlUrl="https://isc.sans.edu/rssfeed.xml" category="Tech Security" />
+    <outline type="rss" text="CyberScoop" title="CyberScoop" xmlUrl="https://cyberscoop.com/feed/" category="Tech Security" />
     <outline type="rss" text="Word on Fire" title="Word on Fire" xmlUrl="https://www.wordonfire.org/feed/" category="Faith" />
     <outline type="rss" text="Our Sunday Visitor" title="Our Sunday Visitor" xmlUrl="https://www.oursundayvisitor.com/feed/" category="Faith" />
     <outline type="rss" text="The Christian Post" title="The Christian Post" xmlUrl="https://www.christianpost.com/rss/" category="Faith" />
@@ -138,6 +145,11 @@
     <outline type="rss" text="The Neuron" title="The Neuron" xmlUrl="https://www.theneuron.ai/feed/" category="AI" />
     <outline type="rss" text="TLDR AI" title="TLDR AI" xmlUrl="https://tldr.tech/api/rss/ai" category="AI" />
     <outline type="rss" text="Generative History" title="Generative History" xmlUrl="https://generativehistory.substack.com/feed" category="AI" />
+    <outline type="rss" text="Understanding AI" title="Understanding AI" xmlUrl="https://www.understandingai.org/feed" category="AI" />
+    <outline type="rss" text="Marcus on AI" title="Marcus on AI" xmlUrl="https://garymarcus.substack.com/feed" category="AI" />
+    <outline type="rss" text="Import AI" title="Import AI" xmlUrl="https://importai.substack.com/feed" category="AI" />
+    <outline type="rss" text="AI as Normal Technology" title="AI as Normal Technology" xmlUrl="https://www.normaltech.ai/feed" category="AI" />
+    <outline type="rss" text="OpenAI News" title="OpenAI News" xmlUrl="https://openai.com/news/rss.xml" category="AI" />
     <outline type="rss" text="Reasons to be Cheerful" title="Reasons to be Cheerful" xmlUrl="https://reasonstobecheerful.world/feed/" category="Positive News" />
     <outline type="rss" text="The Optimist Daily" title="The Optimist Daily" xmlUrl="https://www.optimistdaily.com/feed/" category="Positive News" />
     <outline type="rss" text="Upworthy" title="Upworthy" xmlUrl="https://www.upworthy.com/feed/" category="Positive News" />
