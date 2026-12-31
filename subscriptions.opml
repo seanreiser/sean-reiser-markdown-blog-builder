@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Seán Reiser's RSS subscriptions</title>
+    <ownerName>Seán Reiser</ownerName>
+    <ownerEmail>sean@seanreiser.com</ownerEmail>
+  </head>
+  <body>
+    <outline type="rss" text="9to5Mac" title="9to5Mac" xmlUrl="http://feeds.feedburner.com/9To5Mac-MacAllDay" category="Apple News" />
+    <outline type="rss" text="Allen Pike" title="Allen Pike" xmlUrl="https://feeds.allenpike.com/feed/" category="Apple News" />
+    <outline type="rss" text="Apple Newsroom" title="Apple Newsroom" xmlUrl="http://www.apple.com/pr/feeds/pr.rss" category="Apple News" />
+    <outline type="rss" text="AppleInsider" title="AppleInsider" xmlUrl="http://www.appleinsider.com/appleinsider.rss" category="Apple News" />
+    <outline type="rss" text="MacRumors" title="MacRumors" xmlUrl="http://feeds.macrumors.com/MacRumors-Front" category="Apple News" />
+    <outline type="rss" text="MacStories" title="MacStories" xmlUrl="https://www.macstories.net/feed/" category="Apple News" />
+    <outline type="rss" text="MBW Picks" title="MBW Picks" xmlUrl="http://www.mbwpicks.com/feed/" category="Apple News" />
+    <outline type="rss" text="iLounge" title="iLounge" xmlUrl="http://feeds.feedburner.com/ilounge" category="Apple News" />
+    <outline type="rss" text="Slashdot Apple" title="Slashdot Apple" xmlUrl="http://rss.slashdot.org/Slashdot/slashdotApple" category="Apple News" />
+    <outline type="rss" text="Six Colors" title="Six Colors" xmlUrl="https://feedpress.me/sixcolors?type=xml" category="Apple News" />
+    <outline type="rss" text="TUAW" title="TUAW" xmlUrl="http://www.tuaw.com/rss.xml" category="Apple News" />
+    <outline type="rss" text="AppleVis" title="AppleVis" xmlUrl="https://www.applevis.com/feed/blog.xml" category="Apple News" />
+    <outline type="rss" text="Blind Bargains" title="Blind Bargains" xmlUrl="https://www.blindbargains.com/rss/latest.xml" category="Blind Tech" />
+    <outline type="rss" text="Disability Scoop" title="Disability Scoop" xmlUrl="https://www.disabilityscoop.com/feed/" category="Blind Tech" />
+    <outline type="rss" text="Perkins School for the Blind" title="Perkins School for the Blind" xmlUrl="https://www.perkins.org/feed" category="Blind Tech" />
+    <outline type="rss" text="American Printing House for the Blind" title="American Printing House for the Blind" xmlUrl="https://www.aph.org/feed/" category="Blind Tech" />
+    <outline type="rss" text="Mosen at Large" title="Mosen at Large" xmlUrl="https://mosen.org/feed/" category="Blind Tech" />
+    <outline type="rss" text="Cool Blind Tech" title="Cool Blind Tech" xmlUrl="https://coolblindtech.com/feed/" category="Blind Tech" />
+    <outline type="rss" text="Deque Blog" title="Deque Blog" xmlUrl="https://www.deque.com/feed/" category="Blind Tech" />
+    <outline type="rss" text="Blind Abilities" title="Blind Abilities" xmlUrl="https://blindabilities.libsyn.com/rss" category="Blind Tech" />
+    <outline type="rss" text="Accessibility Weekly" title="Accessibility Weekly" xmlUrl="https://a11yweekly.com/feed/" category="Blind Tech" />
+    <outline type="rss" text="Drupal.org" title="Drupal.org" xmlUrl="https://www.drupal.org/node/feed" category="Drupal" />
+    <outline type="rss" text="Drupal Planet" title="Drupal Planet" xmlUrl="https://www.drupal.org/planet/rss.xml" category="Drupal" />
+    <outline type="rss" text="Blaze Media" title="Blaze Media" xmlUrl="https://www.theblaze.com/stories/feed" category="News" />
+    <outline type="rss" text="Business Insider" title="Business Insider" xmlUrl="http://feeds.feedburner.com/businessinsider" category="News" />
+    <outline type="rss" text="Daring Fireball" title="Daring Fireball" xmlUrl="https://daringfireball.net/feeds/main" category="News" />
+    <outline type="rss" text="PIX11 New York" title="PIX11 New York" xmlUrl="https://pix11.com/feed/" category="News" />
+    <outline type="rss" text="Google News Top Stories" title="Google News Top Stories" xmlUrl="http://news.google.com/?output=rss" category="News" />
+    <outline type="rss" text="TorrentFreak" title="TorrentFreak" xmlUrl="http://feeds.feedburner.com/Torrentfreak" category="News" />
+    <outline type="rss" text="Scripting News" title="Scripting News" xmlUrl="http://scripting.com/rss.xml" category="Personal Blogs" />
+    <outline type="rss" text="Ars Technica" title="Ars Technica" xmlUrl="http://feeds.arstechnica.com/arstechnica/index/" category="Tech News" />
+    <outline type="rss" text="Engadget" title="Engadget" xmlUrl="https://www.engadget.com/rss-full.xml" category="Tech News" />
+    <outline type="rss" text="Google Online Security Blog" title="Google Online Security Blog" xmlUrl="http://feeds.feedburner.com/GoogleOnlineSecurityBlog" category="Tech News" />
+    <outline type="rss" text="Gotta Be Mobile" title="Gotta Be Mobile" xmlUrl="http://feeds.feedburner.com/Gottabemobile" category="Tech News" />
+    <outline type="rss" text="MakeUseOf" title="MakeUseOf" xmlUrl="http://feeds.feedburner.com/Makeuseof" category="Tech News" />
+    <outline type="rss" text="Michael Tsai" title="Michael Tsai" xmlUrl="https://mjtsai.com/blog/feed/" category="Tech News" />
+    <outline type="rss" text="Slashdot" title="Slashdot" xmlUrl="http://rss.slashdot.org/Slashdot/slashdot" category="Tech News" />
+    <outline type="rss" text="Techdirt" title="Techdirt" xmlUrl="http://www.techdirt.com/techdirt_rss.xml" category="Tech News" />
+    <outline type="rss" text="Techmeme" title="Techmeme" xmlUrl="http://www.techmeme.com/index.xml" category="Tech News" />
+    <outline type="rss" text="Hackaday" title="Hackaday" xmlUrl="https://hackaday.com/blog/feed/" category="Tech News" />
+    <outline type="rss" text="The Next Web" title="The Next Web" xmlUrl="https://thenextweb.com/feed" category="Tech News" />
+    <outline type="rss" text="Krebs on Security" title="Krebs on Security" xmlUrl="https://krebsonsecurity.com/feed/" category="Tech Security" />
+    <outline type="rss" text="The Hacker News" title="The Hacker News" xmlUrl="http://feeds.feedburner.com/TheHackersNews" category="Tech Security" />
+    <outline type="rss" text="The Register Security" title="The Register Security" xmlUrl="https://www.theregister.co.uk/security/headlines.atom" category="Tech Security" />
+    <outline type="rss" text="BleepingComputer" title="BleepingComputer" xmlUrl="https://www.bleepingcomputer.com/feed/" category="Tech Security" />
+    <outline type="rss" text="Threatpost" title="Threatpost" xmlUrl="https://threatpost.com/feed/" category="Tech Security" />
+    <outline type="rss" text="Schneier on Security" title="Schneier on Security" xmlUrl="https://www.schneier.com/feed/" category="Tech Security" />
+    <outline type="rss" text="The Record" title="The Record" xmlUrl="https://therecord.media/feed" category="Tech Security" />
+    <outline type="rss" text="Malwarebytes Labs" title="Malwarebytes Labs" xmlUrl="https://www.malwarebytes.com/blog/feed/" category="Tech Security" />
+    <outline type="rss" text="CISA" title="CISA" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" category="Tech Security" />
+    <outline type="rss" text="Word on Fire" title="Word on Fire" xmlUrl="https://www.wordonfire.org/feed/" category="Faith" />
+    <outline type="rss" text="Our Sunday Visitor" title="Our Sunday Visitor" xmlUrl="https://www.oursundayvisitor.com/feed/" category="Faith" />
+    <outline type="rss" text="The Christian Post" title="The Christian Post" xmlUrl="https://www.christianpost.com/rss/" category="Faith" />
+    <outline type="rss" text="Crisis Magazine" title="Crisis Magazine" xmlUrl="https://crisismagazine.com/feed" category="Faith" />
+    <outline type="rss" text="Christianity Today" title="Christianity Today" xmlUrl="https://www.christianitytoday.com/feed/" category="Faith" />
+    <outline type="rss" text="First Things" title="First Things" xmlUrl="https://firstthings.com/feed/" category="Faith" />
+    <outline type="rss" text="Catholic News Agency" title="Catholic News Agency" xmlUrl="https://www.catholicnewsagency.com/rss" category="Faith" />
+    <outline type="rss" text="Angelus News" title="Angelus News" xmlUrl="https://angelusnews.com/feed" category="Faith" />
+    <outline type="rss" text="Crux" title="Crux" xmlUrl="https://cruxnow.com/feed/" category="Faith" />
+    <outline type="rss" text="National Catholic Reporter" title="National Catholic Reporter" xmlUrl="https://www.ncronline.org/rss.xml" category="Faith" />
+    <outline type="rss" text="The Catholic Thing" title="The Catholic Thing" xmlUrl="https://www.thecatholicthing.org/feed/" category="Faith" />
+    <outline type="rss" text="Living Lutheran" title="Living Lutheran" xmlUrl="https://www.livinglutheran.org/feed/" category="Faith" />
+    <outline type="rss" text="Aleteia" title="Aleteia" xmlUrl="https://aleteia.org/feed/" category="Faith" />
+    <outline type="rss" text="Catholic World Report" title="Catholic World Report" xmlUrl="https://www.catholicworldreport.com/feed/" category="Faith" />
+    <outline type="rss" text="Religion News Service" title="Religion News Service" xmlUrl="https://religionnews.com/feed/" category="Faith" />
+    <outline type="rss" text="The Lutheran Witness" title="The Lutheran Witness" xmlUrl="https://witness.lcms.org/feed/" category="Faith" />
+    <outline type="rss" text="The Jesuit Post" title="The Jesuit Post" xmlUrl="https://thejesuitpost.org/feed/" category="Faith" />
+    <outline type="rss" text="The Christian Century" title="The Christian Century" xmlUrl="https://www.christiancentury.org/rss.xml" category="Faith" />
+    <outline type="rss" text="Sojourners" title="Sojourners" xmlUrl="https://sojo.net/rss.xml" category="Faith" />
+    <outline type="rss" text="National Catholic Register" title="National Catholic Register" xmlUrl="https://www.ncregister.com/rss.xml" category="Faith" />
+    <outline type="rss" text="The Public Discourse" title="The Public Discourse" xmlUrl="https://www.thepublicdiscourse.com/feed/" category="Faith" />
+    <outline type="rss" text="Zenit" title="Zenit" xmlUrl="https://zenit.org/feed/" category="Faith" />
+    <outline type="rss" text="The Imaginative Conservative" title="The Imaginative Conservative" xmlUrl="https://theimaginativeconservative.org/feed" category="Faith" />
+    <outline type="rss" text="Mockingbird" title="Mockingbird" xmlUrl="https://mbird.com/feed/" category="Faith" />
+    <outline type="rss" text="Catholic Herald" title="Catholic Herald" xmlUrl="https://catholicherald.co.uk/feed/" category="Faith" />
+    <outline type="rss" text="New Liturgical Movement" title="New Liturgical Movement" xmlUrl="https://www.newliturgicalmovement.org/feeds/posts/default" category="Faith" />
+    <outline type="rss" text="Rorate Caeli" title="Rorate Caeli" xmlUrl="https://rorate-caeli.blogspot.com/feeds/posts/default" category="Faith" />
+    <outline type="rss" text="Cranach" title="Cranach" xmlUrl="https://www.patheos.com/blogs/geneveith/feed/" category="Faith" />
+    <outline type="rss" text="Steadfast Lutherans" title="Steadfast Lutherans" xmlUrl="https://steadfastlutherans.org/blog/feed/" category="Faith" />
+    <outline type="rss" text="Gizmodo" title="Gizmodo" xmlUrl="https://gizmodo.com/feed" category="Tech News" />
+    <outline type="rss" text="The Register" title="The Register" xmlUrl="https://www.theregister.com/headlines.atom" category="Tech News" />
+    <outline type="rss" text="High Scalability" title="High Scalability" xmlUrl="https://feeds.feedburner.com/HighScalability" category="Tech News" />
+    <outline type="rss" text="Tailscale Blog" title="Tailscale Blog" xmlUrl="https://tailscale.com/blog/index.xml" category="Tech News" />
+    <outline type="rss" text="Wired" title="Wired" xmlUrl="https://www.wired.com/feed/rss" category="Tech News" />
+    <outline type="rss" text="Stratechery" title="Stratechery" xmlUrl="https://stratechery.com/feed/" category="Tech News" />
+    <outline type="rss" text="Exponential View" title="Exponential View" xmlUrl="https://www.exponentialview.co/feed" category="Tech News" />
+    <outline type="rss" text="Doctor Who TV" title="Doctor Who TV" xmlUrl="https://www.doctorwhotv.co.uk/feed" category="Sci-Fi" />
+    <outline type="rss" text="TrekMovie" title="TrekMovie" xmlUrl="http://trekmovie.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="Reactor" title="Reactor" xmlUrl="https://reactormag.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="Trek Central" title="Trek Central" xmlUrl="https://trekcentral.net/feed/" category="Sci-Fi" />
+    <outline type="rss" text="SFFWorld" title="SFFWorld" xmlUrl="https://www.sffworld.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="File 770" title="File 770" xmlUrl="https://file770.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="Clarkesworld Magazine" title="Clarkesworld Magazine" xmlUrl="https://clarkesworldmagazine.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="TrekCore" title="TrekCore" xmlUrl="https://blog.trekcore.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="Strange Horizons" title="Strange Horizons" xmlUrl="https://strangehorizons.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="io9" title="io9" xmlUrl="https://gizmodo.com/io9/feed" category="Sci-Fi" />
+    <outline type="rss" text="Locus Magazine" title="Locus Magazine" xmlUrl="https://locusmag.com/feed/" category="Sci-Fi" />
+    <outline type="rss" text="TrekNews.net" title="TrekNews.net" xmlUrl="https://treknews.net/feed/" category="Sci-Fi" />
+    <outline type="rss" text="Pinstripe Alley" title="Pinstripe Alley" xmlUrl="https://www.pinstripealley.com/rss/index.xml" category="Sports" />
+    <outline type="rss" text="WhatCulture WWE" title="WhatCulture WWE" xmlUrl="https://whatculture.com/wwe/feed" category="Sports" />
+    <outline type="rss" text="Defector" title="Defector" xmlUrl="https://defector.com/feed" category="Sports" />
+    <outline type="rss" text="Budget Bytes" title="Budget Bytes" xmlUrl="https://www.budgetbytes.com/feed/" category="Cooking" />
+    <outline type="rss" text="Serious Eats" title="Serious Eats" xmlUrl="https://feeds.feedburner.com/SeriousEats" category="Cooking" />
+    <outline type="rss" text="Podnews" title="Podnews" xmlUrl="https://podnews.net/rss" category="Podcasting" />
+    <outline type="rss" text="Gothamist" title="Gothamist" xmlUrl="https://gothamist.com/feed" category="News" />
+    <outline type="rss" text="Queens Post" title="Queens Post" xmlUrl="https://queenspost.com/feed/" category="News" />
+    <outline type="rss" text="The New Yorker" title="The New Yorker" xmlUrl="https://www.newyorker.com/feed/rss" category="News" />
+    <outline type="rss" text="The Guardian" title="The Guardian" xmlUrl="https://www.theguardian.com/us/rss" category="News" />
+    <outline type="rss" text="Slate" title="Slate" xmlUrl="https://slate.com/feeds/all.rss" category="News" />
+    <outline type="rss" text="MS NOW" title="MS NOW" xmlUrl="https://www.ms.now/feed" category="News" />
+    <outline type="rss" text="Vox" title="Vox" xmlUrl="https://www.vox.com/rss/index.xml" category="News" />
+    <outline type="rss" text="The Hill" title="The Hill" xmlUrl="https://thehill.com/feed/" category="News" />
+    <outline type="rss" text="The Intercept" title="The Intercept" xmlUrl="https://theintercept.com/feed/" category="News" />
+    <outline type="rss" text="The Mountain Eagle" title="The Mountain Eagle" xmlUrl="https://mountaineagle.net/articles/feed/" category="News" />
+    <outline type="rss" text="The American Conservative" title="The American Conservative" xmlUrl="https://www.theamericanconservative.com/feed/" category="News" />
+    <outline type="rss" text="Simon Willison" title="Simon Willison" xmlUrl="https://simonwillison.net/atom/everything/" category="AI" />
+    <outline type="rss" text="One Useful Thing" title="One Useful Thing" xmlUrl="https://www.oneusefulthing.org/feed" category="AI" />
+    <outline type="rss" text="Zapier Blog" title="Zapier Blog" xmlUrl="https://zapier.com/blog/feeds/latest/" category="AI" />
+    <outline type="rss" text="The Decoder" title="The Decoder" xmlUrl="https://the-decoder.com/feed/" category="AI" />
+    <outline type="rss" text="The AI Ethics Brief" title="The AI Ethics Brief" xmlUrl="https://brief.montrealethics.ai/feed" category="AI" />
+    <outline type="rss" text="Centre for Digital Ethics" title="Centre for Digital Ethics" xmlUrl="https://www.centrefordigitalethics.com/blog?format=rss" category="AI" />
+    <outline type="rss" text="The Gradient" title="The Gradient" xmlUrl="https://thegradient.pub/rss/" category="AI" />
+    <outline type="rss" text="MIT Technology Review" title="MIT Technology Review" xmlUrl="https://www.technologyreview.com/feed/" category="AI" />
+    <outline type="rss" text="Hugging Face Blog" title="Hugging Face Blog" xmlUrl="https://huggingface.co/blog/feed.xml" category="AI" />
+    <outline type="rss" text="Machine Learning Mastery" title="Machine Learning Mastery" xmlUrl="https://machinelearningmastery.com/feed/" category="AI" />
+    <outline type="rss" text="Lil'Log" title="Lil'Log" xmlUrl="https://lilianweng.github.io/index.xml" category="AI" />
+    <outline type="rss" text="Ahead of AI" title="Ahead of AI" xmlUrl="https://magazine.sebastianraschka.com/feed" category="AI" />
+    <outline type="rss" text="Sebastian Raschka" title="Sebastian Raschka" xmlUrl="https://sebastianraschka.com/rss_feed.xml" category="AI" />
+    <outline type="rss" text="Ben's Bites" title="Ben's Bites" xmlUrl="https://www.bensbites.com/feed" category="AI" />
+    <outline type="rss" text="The Neuron" title="The Neuron" xmlUrl="https://www.theneuron.ai/feed/" category="AI" />
+    <outline type="rss" text="TLDR AI" title="TLDR AI" xmlUrl="https://tldr.tech/api/rss/ai" category="AI" />
+    <outline type="rss" text="Generative History" title="Generative History" xmlUrl="https://generativehistory.substack.com/feed" category="AI" />
+    <outline type="rss" text="Reasons to be Cheerful" title="Reasons to be Cheerful" xmlUrl="https://reasonstobecheerful.world/feed/" category="Positive News" />
+    <outline type="rss" text="The Optimist Daily" title="The Optimist Daily" xmlUrl="https://www.optimistdaily.com/feed/" category="Positive News" />
+    <outline type="rss" text="Upworthy" title="Upworthy" xmlUrl="https://www.upworthy.com/feed/" category="Positive News" />
+    <outline type="rss" text="Good Good Good" title="Good Good Good" xmlUrl="https://goodgoodgood.co/articles/rss.xml" category="Positive News" />
+    <outline type="rss" text="Fix the News" title="Fix the News" xmlUrl="https://substack.fixthenews.com/feed" category="Positive News" />
+    <outline type="rss" text="HumanProgress" title="HumanProgress" xmlUrl="https://humanprogress.org/feed/" category="Positive News" />
+    <outline type="rss" text="Daily Good" title="Daily Good" xmlUrl="https://www.dailygood.org/feed/" category="Positive News" />
+    <outline type="rss" text="The Progress Network" title="The Progress Network" xmlUrl="https://theprogressnetwork.org/feed/" category="Positive News" />
+    <outline type="rss" text="Singularity Hub" title="Singularity Hub" xmlUrl="https://singularityhub.com/feed/" category="Positive News" />
+    <outline type="rss" text="Faithit" title="Faithit" xmlUrl="https://faithit.com/feed/" category="Positive News" />
+    <outline type="rss" text="Good News Network" title="Good News Network" xmlUrl="https://www.goodnewsnetwork.org/feed/" category="Positive News" />
+  </body>
+</opml>
